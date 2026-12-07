@@ -1,0 +1,374 @@
+{
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "apiKeyHelper": "printenv OMNIROUTE_CLAUDE_API_KEY",
+    "env": {
+        "ANTHROPIC_BASE_URL": "http://omniroute.localhost",
+        "ANTHROPIC_DEFAULT_FABLE_MODEL": "auto",
+        "ANTHROPIC_DEFAULT_HAIKU_MODEL": "auto",
+        "ANTHROPIC_DEFAULT_SONNET_MODEL": "auto",
+        "ANTHROPIC_DEFAULT_OPUS_MODEL": "auto",
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+        "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "8192",
+        "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "200000",
+        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
+        "DISABLE_AUTOUPDATER": "1"
+    },
+    "theme": "dark",
+    "tui": "fullscreen",
+    "viewMode": "default",
+    "editorMode": "normal",
+    "language": "english",
+    "model": "auto/best-free",
+    "effortLevel": "medium",
+    "cleanupPeriodDays": 20,
+    "respectGitignore": true,
+    "showTurnDuration": true,
+    "terminalProgressBarEnabled": true,
+    "spinnerTipsEnabled": true,
+    "spinnerTipsMode": "random",
+    "spinnerVerbs": {
+        "mode": "replace",
+        "verbs": [
+            "Planning",
+            "Thinking",
+            "Reasoning",
+            "Analyzing",
+            "Investigating",
+            "Exploring",
+            "Researching",
+            "Inspecting",
+            "Scanning",
+            "Evaluating",
+            "Assessing",
+            "Calculating",
+            "Processing",
+            "Formulating",
+            "Synthesizing",
+            "Architecting",
+            "Designing",
+            "Structuring",
+            "Implementing",
+            "Building",
+            "Developing",
+            "Engineering",
+            "Integrating",
+            "Refactoring",
+            "Modifying",
+            "Updating",
+            "Debugging",
+            "Troubleshooting",
+            "Diagnosing",
+            "Resolving",
+            "Testing",
+            "Validating",
+            "Verifying",
+            "Benchmarking",
+            "Profiling",
+            "Auditing",
+            "Optimizing",
+            "Hardening",
+            "Improving",
+            "Streamlining",
+            "Generating",
+            "Composing",
+            "Drafting",
+            "Documenting",
+            "Summarizing",
+            "Revising",
+            "Editing",
+            "Refining",
+            "Polishing",
+            "Finalizing",
+            "Packaging",
+            "Preparing",
+            "Committing",
+            "Shipping",
+            "Delivering",
+            "Confirming"
+        ]
+    },
+    "spinnerTipsOverride": {
+        "excludeDefault": false,
+        "tips": [
+            "Run /compact before the context bar turns red",
+            "Shift+Tab cycles permission modes",
+            "Use /clear between unrelated tasks",
+            "Ctrl+R searches your prompt history",
+            "Use /context to inspect context window usage",
+            "Use /status to inspect your current session",
+            "Use /model to switch models",
+            "Use /help to discover available commands",
+            "Use /resume to continue a previous session",
+            "Use /rename to name your current session",
+            "Press Esc to interrupt Claude's current response",
+            "Ask Claude to plan before complex implementations",
+            "Request a code review before finishing large changes",
+            "Ask Claude to run tests after implementing changes",
+            "Have Claude inspect its own diff before finishing",
+            "Use Git checkpoints before major refactors",
+            "Keep CLAUDE.md concise and actionable",
+            "Document build and test commands in CLAUDE.md",
+            "Ask Claude to reproduce bugs before fixing them",
+            "Request regression tests for bug fixes",
+            "Provide full error messages when reporting bugs",
+            "Use subagents for independent research tasks",
+            "Use parallel agents for independent work",
+            "Use plan mode for complex multi-file changes",
+            "Use hooks to automate repetitive workflows",
+            "Create custom slash commands for recurring tasks",
+            "Use skills for reusable development workflows",
+            "Use MCP servers to connect external tools",
+            "Use Git worktrees for parallel development",
+            "Ask Claude to identify edge cases before implementation",
+            "Request minimal diffs to avoid unnecessary changes",
+            "Run type checks after modifying TypeScript code",
+            "Verify fixes instead of assuming they work",
+            "Use /clear to avoid carrying unrelated context"
+        ]
+    },
+    "permissions": {
+        "defaultMode": "default",
+        "deny": [
+            "Read(./.env)",
+            "Read(./.env.*)",
+            "Read(./secrets/**)",
+            "Read(./**/*.pem)",
+            "Read(./**/*.key)",
+            "Read(./**/id_rsa)",
+            "Read(./**/id_ed25519)",
+            "Read(~/.ssh/**)",
+            "Read(~/.aws/**)",
+            "Read(~/.gnupg/**)",
+            "Bash(rm -rf /*)",
+            "Bash(rm -rf ~*)",
+            "Bash(sudo rm *)",
+            "Bash(sudo rm -rf /*)",
+            "Read(./config/**)"
+        ],
+        "ask": [
+            "Bash(git push *)",
+            "Bash(git reset --hard *)",
+            "Bash(git clean *)",
+            "Bash(rm *)",
+            "Bash(sudo *)",
+            "Bash(curl *)",
+            "Bash(wget *)",
+            "Bash(pacman *)",
+            "Bash(yay *)",
+            "Bash(npm publish*)",
+            "Bash(git commit *)"
+        ],
+        "allow": [
+            "Read",
+            "Glob",
+            "Grep",
+            "Edit",
+            "Write",
+            "Bash(ls*)",
+            "Bash(pwd)",
+            "Bash(cd*)",
+            "Bash(cat *)",
+            "Bash(bat *)",
+            "Bash(eza*)",
+            "Bash(rg *)",
+            "Bash(fd *)",
+            "Bash(head *)",
+            "Bash(tail *)",
+            "Bash(wc *)",
+            "Bash(git status*)",
+            "Bash(git diff*)",
+            "Bash(git log*)",
+            "Bash(git branch*)",
+            "Bash(git show*)",
+            "Bash(npm run *)",
+            "Bash(npm test*)",
+            "Bash(npx *)",
+            "Bash(node *)",
+            "Bash(python *)",
+            "Bash(python3 *)",
+            "Bash(pytest*)",
+            "WebSearch",
+            "WebFetch(domain:code.claude.com)",
+            "WebFetch(domain:github.com)"
+        ]
+    },
+    "hooks": {
+        "Stop": [
+            {
+                "matcher": ".*",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "notify-send -t 5000 --app-name='Claude' --icon=claude --urgency=normal 'Claude Finished' 'Task completed. Review the results.'"
+                    }
+                ]
+            }
+        ],
+        "PermissionRequest": [
+            {
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "notify-send  -t 10000 --app-name='Claude'  --icon=claude  --urgency=critical 'Permission Required' --action='open=Open Terminal' --action='dismiss=Dismiss' 'Claude is waiting for your approval. Please review and grant permission to continue.'"
+                    }
+                ]
+            }
+        ],
+        "PostToolUseFailure": [
+            {
+                "matcher": "",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "notify-send -t 5000 --app-name='Claude' --icon=dialog-error --urgency=normal 'Claude Tool Failed' 'A tool encountered an error. Check the Claude Code conversation.'"
+                    }
+                ]
+            }
+        ]
+    },
+    "extraKnownMarketplaces": {
+        "zycck-mods": {
+            "source": {
+                "source": "github",
+                "repo": "zycck/claude-mods"
+            }
+        },
+        "razorback16": {
+            "source": {
+                "source": "github",
+                "repo": "razorback16/cc-intelligent-ui"
+            }
+        },
+        "iamumeransari": {
+            "source": {
+                "source": "github",
+                "repo": "iamumeransari/claude-show-your-work"
+            }
+        },
+        "claude-code-filetree": {
+            "source": {
+                "source": "github",
+                "repo": "data-goblin/claude-code-filetree"
+            }
+        },
+        "claude-code-mods": {
+            "source": {
+                "source": "github",
+                "repo": "karanb192/claude-code-mods"
+            }
+        },
+        "prompt-enhancer": {
+            "source": {
+                "source": "github",
+                "repo": "Djdhmf/prompt-enhancer"
+            }
+        },
+        "claude-kit": {
+            "source": {
+                "source": "github",
+                "repo": "JohnnyVizz/claude-kit"
+            }
+        },
+        "alexgreensh-token-optimizer": {
+            "source": {
+                "source": "github",
+                "repo": "alexgreensh/token-optimizer"
+            }
+        },
+        "ponytail": {
+            "source": {
+                "source": "github",
+                "repo": "DietrichGebert/ponytail"
+            }
+        },
+        "ecc": {
+            "source": {
+                "source": "git",
+                "url": "https://github.com/affaan-m/ECC.git"
+            }
+        },
+        "elementalsouls": {
+            "source": {
+                "source": "github",
+                "repo": "elementalsouls/Claude-BugHunter"
+            }
+        },
+        "ui-ux-pro-max-skill": {
+            "source": {
+                "source": "github",
+                "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+            }
+        },
+        "addy-agent-skills": {
+            "source": {
+                "source": "github",
+                "repo": "addyosmani/agent-skills"
+            }
+        },
+        "heydamir": {
+            "source": {
+                "source": "github",
+                "repo": "heydamir/unslop"
+            }
+        },
+        "humanizer": {
+            "source": {
+                "source": "github",
+                "repo": "blader/humanizer"
+            }
+        },
+        "thedotmack": {
+            "source": {
+                "source": "github",
+                "repo": "thedotmack/claude-mem.git"
+            }
+        }
+    },
+    "enabledPlugins": {
+        "plan-progress@zycck-mods": true,
+        "cc-intelligent-ui@razorback16": true,
+        "show-your-work@iamumeransari": true,
+        "filetree@claude-code-filetree": true,
+        "cache-tax@claude-code-mods": true,
+        "prompt-enhancer@prompt-enhancer": true,
+        "savvy-progress@claude-kit": true,
+        "token-optimizer@alexgreensh-token-optimizer": true,
+        "ponytail@ponytail": true,
+        "playwright@claude-plugins-official": true,
+        "context7@claude-plugins-official": true,
+        "ecc@ecc": true,
+        "claude-code-setup@anthropic-plugin-directory": true,
+        "claude-security@anthropic-plugin-directory": true,
+        "browser-use@anthropic-plugin-directory": true,
+        "caveman@anthropic-plugin-directory": true,
+        "claude-bughunter@elementalsouls": true,
+        "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+        "agent-skills@addy-agent-skills": true,
+        "unslop@heydamir": true,
+        "humanizer@humanizer": true,
+        "superpowers@claude-plugins-official": true,
+        "claude-mem@thedotmack": true
+    },
+    "pluginConfigs": {
+        "savvy-progress@claude-kit": {
+            "options": {
+                "language": "auto",
+                "autoOpen": "savvy"
+            }
+        },
+        "filetree@claude-code-filetree": {
+            "options": {
+                "hidden": "show",
+                "collapse": "on",
+                "start": "off",
+                "column": "size",
+                "clock": "12h"
+            }
+        },
+        "ecc@ecc": {
+            "options": {
+                "hooks_enabled": true
+            }
+        }
+    }
+}

@@ -1,0 +1,36 @@
+{
+    "$schema": "https://opencode.ai/v2/cli.json",
+    "theme": {
+        "name": "system",
+        "mode": "system"
+    },
+
+    "animations": true,
+
+    "session": {
+        "permissions": "prompt",
+        "tps": true
+    },
+
+    "mini": {
+        "turn_summary": "show"
+    },
+
+    "terminal": {
+        "title": true
+    },
+
+    "attention": {
+        "notifications": true,
+        "sound": true
+    },
+
+    "plugins": [
+        "@streetturtle/opencode-open-in",
+        "@streetturtle/opencode-context-progress",
+        "@streetturtle/opencode-recap",
+        "@streetturtle/opencode-session-tokens",
+        "@streetturtle/opencode-current-prompt",
+        "@streetturtle/opencode-current-model"
+    ]
+}

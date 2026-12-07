@@ -49,7 +49,7 @@ mermaid: true
 
 Omarchy Tweaker is a Python command-line application that brings useful Omarchy tweaks, configuration workflows, maintenance tasks, and automation into one consistent interface.
 
-The project is currently in **early implementation**. The implemented surface is deliberately small and safe: it helps you inspect your system, create a restore point, install selected packages and Omarchy shell plugins, remove selected preinstalled Omarchy applications, create workspace folders, apply bundled dotfiles and signing keys, and link bundled helper scripts into your PATH.
+The project is currently in **early implementation**. The implemented surface is deliberately small and safe: it helps you inspect your system, create a restore point, install selected packages and Omarchy shell plugins, remove selected preinstalled Omarchy applications, create workspace folders, apply bundled dotfiles and signing keys, configure bundled AI tool configs/skills, and link bundled helper scripts into your PATH.
 
 <div class="grid cards" markdown>
 
@@ -94,6 +94,7 @@ The project is currently in **early implementation**. The implemented surface is
 | `plugins` command | Implemented | Installs selected Omarchy shell plugins from a fixed catalog, applies optional patches, and installs the bundled shell configuration. |
 | `hypr` command | Implemented | Links the bundled Hyprland Lua configuration and loads the workspaces module. |
 | `scripts` command | Implemented | Makes bundled helper scripts executable and links them into `~/.local/bin/`. |
+| `ai` command | Implemented | Links bundled AI tool configs and shared skills; can pull selected local Ollama models. |
 | Session logging | Implemented | Writes structured logs to the XDG state directory. |
 | Rich error handling | Implemented | Renders uncaught exceptions, thread errors, and syntax errors cleanly. |
 | Reusable UI toolkit | Implemented | Provides banners, panels, tables, prompts, progress, and virtual terminals. |
@@ -104,7 +105,7 @@ The project is currently in **early implementation**. The implemented surface is
 ```mermaid
 pie showData
     title Implemented surface
-    "Implemented" : 14
+    "Implemented" : 15
     "Planned" : 1
 ```
 

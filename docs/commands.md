@@ -22,6 +22,7 @@ Complete reference for the currently implemented Omarchy Tweaker commands.
 | `plugins` | Yes | Yes | — |
 | `hypr` | Yes | Yes | — |
 | `scripts` | Yes | Yes | — |
+| `ai` | Yes | Yes | — |
 
 ```mermaid
 flowchart TD
@@ -57,6 +58,9 @@ flowchart TD
     B -- scripts --> AB{TTY?}
     AB -- Yes --> AC[Confirm, make scripts executable, link into PATH]
     AB -- No --> AD[Skip with warning]
+    B -- ai --> AH{TTY?}
+    AH -- Yes --> AI[Confirm, link AI configs, optionally pull Ollama models]
+    AH -- No --> AJ[Skip with warning]
 ```
 
 ---
@@ -92,6 +96,7 @@ omarchy-tweaker [OPTIONS] COMMAND [ARGS]...
 | Install selected Omarchy shell plugins | `omarchy-tweaker plugins` |
 | Link the bundled Hyprland configuration | `omarchy-tweaker hypr` |
 | Make bundled scripts executable and link them into `~/.local/bin/` | `omarchy-tweaker scripts` |
+| Configure AI tool configs, shared skills, and optional Ollama models | `omarchy-tweaker ai` |
 | Run the full guided workflow | `omarchy-tweaker` |
 | See every command and option | `omarchy-tweaker --help` |
 
@@ -100,10 +105,10 @@ omarchy-tweaker [OPTIONS] COMMAND [ARGS]...
 | Code | Meaning |
 |:--:|:--|
 | `0` | The command completed, or the step was skipped safely. |
-| `1` | A selected operation failed, such as snapshot creation, item removal, directory creation, dotfile setup, package installation, container setup, plugin installation, Hyprland configuration, or script linking. |
+| `1` | A selected operation failed, such as snapshot creation, item removal, directory creation, dotfile setup, package installation, container setup, plugin installation, Hyprland configuration, script linking, or AI setup. |
 
 A skipped step is not a failure. For example, declining a snapshot, running cleanup without a TTY, declining every directory, declining dotfile setup, selecting no packages, selecting no containers, selecting no
-plugins, declining the Hyprland configuration, or declining script linking exits successfully.
+plugins, declining the Hyprland configuration, declining script linking, or declining AI setup exits successfully.
 
 ---
 
@@ -718,3 +723,34 @@ omarchy-tweaker --help
 - [Zsh Dotfiles](zsh.md)
 - [Bundled Scripts](scripts.md)
 - [Troubleshooting](troubleshooting.md)
+
+
+## `ai`
+
+Configure bundled AI tool configs, shared agent skills, and optional local Ollama models.
+
+```bash
+omarchy-tweaker ai
+```
+
+`ai` has no command-line options.
+
+### Behavior
+
+1. Shows manual install commands for related tools (`@superbased/observer`, `claude-mem`).
+2. Optionally links `~/.agent/AGENTS.md` and bundled skills into `~/.agent/skills/`.
+3. Lets you select which AI tool configs to link (OpenCode, Claude Code).
+4. Optionally lets you select Ollama models to pull with `ollama pull <model>`.
+
+Existing conflicting destinations are replaced with symlinks.
+
+### Requirements
+
+- An interactive TTY.
+- `ollama` on `PATH` only if you choose to pull models.
+
+### Override
+
+Set `OMARCHY_TWEAKER_AI_DIR` to point at a different bundled AI asset directory.
+
+See **[AI setup](ai.md)** for the full layout and Caddy custom-domain notes.

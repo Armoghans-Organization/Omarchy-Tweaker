@@ -63,6 +63,8 @@ The repository is in the **early implementation stage**.
 - The `plugins` command loads a fixed plugin catalog from `src/omarchy_tweaker/config/plugins.ini`, installs selected Omarchy shell plugins with `omarchy plugin add <url> --yes --enable`, skips already-installed plugins by repository URL, applies configured bar positions, runs optional patch scripts from `patches/`, and replaces `~/.config/omarchy/shell.json` with the bundled configuration after successful installation.
 - The `hypr` command links every regular file bundled in `src/omarchy_tweaker/hypr/` into `~/.config/hypr/`, replaces existing matching files with symlinks without backups after a single confirmation, leaves correct links untouched, and appends `require("hypr.workspaces")` to `~/.config/hypr/hyprland.lua` only when that line is missing. The bundled catalog currently contains `bindings.lua`, `input.lua`, `looknfeel.lua`, and `workspaces.lua`.
 - The `scripts` command discovers every regular file bundled in `src/omarchy_tweaker/script/`, makes each one executable, and links it into `~/.local/bin/` after a single confirmation. Correct links are left alone; other entries at matching paths are replaced without backups. The bundled catalog currently contains `create-vm`, `macos-vm`, `setup-security-fingerprint`, `snapshot`, and `windows-vm`.
+
+- The `ai` command links bundled AI tool configs and shared agent assets from `src/omarchy_tweaker/AI/` (`~/.agent/AGENTS.md`, `~/.agent/skills/`, OpenCode config, Claude settings) after interactive selection, and can optionally pull selected local Ollama models with `ollama pull`.
 - Reusable UI, logging, metadata, and Rich error-handling utilities are implemented.
 
 Do not assume that a feature is implemented because it is described here, planned here, or referenced in this file. Treat any behavior not explicitly listed here as **not implemented**.
@@ -279,6 +281,7 @@ Before adding a dependency:
 │   │   │   └── windows-vm       [IMPLEMENTED] Windows VM helper.
 │   │   ├── commands/
 │   │   │   ├── __init__.py      [IMPLEMENTED] Command registration.
+│   │   │   ├── ai.py            [IMPLEMENTED] AI setup command wrapper.
 │   │   │   ├── cleanup.py       [IMPLEMENTED] Cleanup command wrapper.
 │   │   │   ├── containers.py    [IMPLEMENTED] Containers command wrapper.
 │   │   │   ├── directory.py     [IMPLEMENTED] Directories command wrapper.
@@ -295,6 +298,7 @@ Before adding a dependency:
 │   │   │   └── welcome.py       [IMPLEMENTED] Welcome screen and system overview.
 │   │   └── functions/
 │   │       ├── __init__.py      [IMPLEMENTED] Reusable function exports.
+│   │       ├── ai.py            [IMPLEMENTED] AI config/skill linking and optional Ollama model pulls.
 │   │       ├── cleanup.py       [IMPLEMENTED] Cleanup selection and removal workflow.
 │   │       ├── containers.py    [IMPLEMENTED] Container preparation, env, symlink, Caddy, and Compose workflow.
 │   │       ├── directory.py     [IMPLEMENTED] Workspace directory creation workflow.

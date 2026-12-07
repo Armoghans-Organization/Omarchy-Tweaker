@@ -5,6 +5,7 @@ from __future__ import annotations
 import typer
 
 from omarchy_tweaker.commands import (
+    ai,
     cleanup,
     containers,
     directory,
@@ -24,6 +25,7 @@ def register_commands(app: typer.Typer) -> None:
     Args:
         app: The Typer application to register commands on.
     """
+    ai.register(app)
     cleanup.register(app)
     containers.register(app)
     directory.register(app)
