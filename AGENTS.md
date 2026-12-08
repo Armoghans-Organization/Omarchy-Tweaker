@@ -67,6 +67,8 @@ The repository is in the **early implementation stage**.
 - The `ai` command links bundled AI tool configs and shared agent assets from `src/omarchy_tweaker/AI/` (`~/.agent/AGENTS.md`, `~/.agent/skills/`, OpenCode config, Claude settings) after interactive selection, and can optionally pull selected local Ollama models with `ollama pull`.
 
 - The `rclone` command configures rclone cloud remotes (Google Drive, OneDrive, Dropbox, Proton Drive), verifies them, and can create/enable per-remote systemd user mount units under `/mnt/<remote>` with VFS caching, plus `~/.Cloud/<remote>` home symlinks.
+
+- The `shutdown` command applies the optional `intel_iommu=off` Limine workaround for affected laptops after explicit confirmation; it writes `/etc/limine-entry-tool.d/intel-iommu-off.conf` and regenerates initramfs with `limine-mkinitcpio` when available.
 - Reusable UI, logging, metadata, and Rich error-handling utilities are implemented.
 
 Do not assume that a feature is implemented because it is described here, planned here, or referenced in this file. Treat any behavior not explicitly listed here as **not implemented**.
@@ -293,6 +295,7 @@ Before adding a dependency:
 │   │   │   ├── plugins.py       [IMPLEMENTED] Plugins command wrapper.
 │   │   │   ├── rclone.py       [IMPLEMENTED] Rclone command wrapper.
 │   │   │   ├── scripts.py       [IMPLEMENTED] Scripts command wrapper.
+│   │   │   ├── shutdown.py      [IMPLEMENTED] Shutdown patch command wrapper.
 │   │   │   ├── snapshot.py      [IMPLEMENTED] Snapshot command wrapper.
 │   │   │   └── welcome.py       [IMPLEMENTED] Welcome command wrapper.
 │   │   ├── screens/
@@ -312,6 +315,7 @@ Before adding a dependency:
 │   │       ├── plugins.py       [IMPLEMENTED] Plugin installation, patching, and shell config workflow.
 │   │       ├── rclone.py        [IMPLEMENTED] Rclone remote config and systemd mount workflow.
 │   │       ├── scripts.py       [IMPLEMENTED] Bundled script executable and symlink workflow.
+│   │       ├── shutdown.py      [IMPLEMENTED] Limine intel_iommu=off shutdown workaround workflow.
 │   │       ├── snapshot.py      [IMPLEMENTED] Snapshot creation workflow.
 │   │       ├── system_info.py   [IMPLEMENTED] OS and hardware information helpers.
 │   │       └── ui.py            [IMPLEMENTED] Rich and InquirerPy UI toolkit.

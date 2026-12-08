@@ -26,6 +26,7 @@ nav = [
         {"Dotfiles" = "dotfiles.md"},
         {"Bundled Scripts" = "scripts.md"},
         {"AI" = "ai.md"},
+        {"Shutdown Patch" = "shutdown.md"},
         {"Cleanup" = "cleanup.md"},
         {"Directories" = "directories.md"},
     ]},

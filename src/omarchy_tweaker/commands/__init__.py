@@ -15,6 +15,7 @@ from omarchy_tweaker.commands import (
     plugins,
     rclone,
     scripts,
+    shutdown,
     snapshot,
     welcome,
 )
@@ -36,5 +37,6 @@ def register_commands(app: typer.Typer) -> None:
     plugins.register(app)
     rclone.register(app)
     scripts.register(app)
+    shutdown.register(app)
     snapshot.register(app)
     welcome.register(app)

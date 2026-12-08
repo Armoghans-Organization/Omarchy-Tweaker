@@ -96,6 +96,7 @@ The project is currently in **early implementation**. The implemented surface is
 | `scripts` command | Implemented | Makes bundled helper scripts executable and links them into `~/.local/bin/`. |
 | `ai` command | Implemented | Links bundled AI tool configs and shared skills; can pull selected local Ollama models. |
 | `rclone` command | Implemented | Configures cloud remotes and optional systemd user mounts. |
+| `shutdown` command | Implemented | Optional Intel IOMMU Limine workaround for affected laptops. |
 | Session logging | Implemented | Writes structured logs to the XDG state directory. |
 | Rich error handling | Implemented | Renders uncaught exceptions, thread errors, and syntax errors cleanly. |
 | Reusable UI toolkit | Implemented | Provides banners, panels, tables, prompts, progress, and virtual terminals. |
@@ -106,7 +107,7 @@ The project is currently in **early implementation**. The implemented surface is
 ```mermaid
 pie showData
     title Implemented surface
-    "Implemented" : 16
+    "Implemented" : 17
     "Planned" : 1
 ```
 

@@ -24,6 +24,7 @@ Complete reference for the currently implemented Omarchy Tweaker commands.
 | `hypr` | Yes | Yes | — |
 | `scripts` | Yes | Yes | — |
 | `ai` | Yes | Yes | — |
+| `shutdown` | Yes | Yes | — |
 
 ```mermaid
 flowchart TD
@@ -789,3 +790,37 @@ Existing conflicting destinations are replaced with symlinks.
 Set `OMARCHY_TWEAKER_AI_DIR` to point at a different bundled AI asset directory.
 
 See **[AI setup](ai.md)** for the full layout and Caddy custom-domain notes.
+
+## `shutdown`
+
+Apply the `intel_iommu=off` Limine boot workaround for laptops with improper shutdown/reboot.
+
+```bash
+omarchy-tweaker shutdown
+```
+
+`shutdown` has no command-line options.
+
+!!! warning "Advanced system-level change"
+    This writes `/etc/limine-entry-tool.d/intel-iommu-off.conf` and may regenerate initramfs
+    with `limine-mkinitcpio`. It disables Intel IOMMU (`intel_iommu=off`), which can affect
+    virtualization, PCI passthrough, and device isolation. Apply only if you have shutdown/power-off
+    issues.
+
+### Behavior
+
+1. Shows warnings and intended use (e.g. ThinkPad T460-style shutdown issues).
+2. Skips in non-interactive mode.
+3. If the config already exists, asks before reapplying.
+4. Asks for confirmation before applying.
+5. Creates `/etc/limine-entry-tool.d/intel-iommu-off.conf` with `intel_iommu=off`.
+6. Runs `sudo limine-mkinitcpio` when available; warns if missing/fails.
+
+### Requirements
+
+- An interactive TTY.
+- `sudo` access.
+- Limine entry tool directory layout (`/etc/limine-entry-tool.d/`).
+- `limine-mkinitcpio` on `PATH` to regenerate initramfs automatically.
+
+See **[Shutdown Patch](shutdown.md)** for the full warning and rollback steps.
