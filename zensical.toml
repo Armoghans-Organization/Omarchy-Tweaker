@@ -39,6 +39,7 @@ nav = [
         {"Tmux" = "tmux.md"},
         {"Starship" = "starship.md"},
         {"Superfile" = "superfile.md"},
+        {"VSCode" = "vscode.md"},
         {"Zellij" = "zellij.md"},
         {"Zsh" = "zsh.md"}
     ]},

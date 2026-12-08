@@ -1,0 +1,381 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+
+        // -----------------
+        // Git
+        // -----------------
+        {
+            "label": "Git Init",
+            "type": "shell",
+            "command": "git",
+            "args": [
+                "init"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Git Pull",
+            "type": "shell",
+            "command": "git",
+            "args": [
+                "pull"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Git Fetch",
+            "type": "shell",
+            "command": "git",
+            "args": [
+                "fetch"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Git Push",
+            "type": "shell",
+            "command": "git",
+            "args": [
+                "push"
+            ],
+            "isBackground": false
+        },
+
+        // -----------------
+        // Node / JS
+        // -----------------
+        {
+            "label": "Npm Install",
+            "type": "shell",
+            "command": "npm",
+            "args": [
+                "install"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Pnpm Install",
+            "type": "shell",
+            "command": "pnpm",
+            "args": [
+                "install"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Npm Audit Fix",
+            "type": "shell",
+            "command": "npm",
+            "args": [
+                "audit",
+                "fix"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Node Run Start",
+            "type": "shell",
+            "command": "npm",
+            "args": [
+                "run",
+                "start"
+            ],
+            "isBackground": true
+        },
+        {
+            "label": "Node Run Dev",
+            "type": "shell",
+            "command": "npm",
+            "args": [
+                "run",
+                "dev"
+            ],
+            "isBackground": true
+        },
+        {
+            "label": "Node Run Build",
+            "type": "shell",
+            "command": "npm",
+            "args": [
+                "run",
+                "build"
+            ],
+            "isBackground": false
+        },
+
+        // -----------------
+        // FNM (Fast Node Manager)
+        // -----------------
+        {
+            "label": "FNM Use Node Version",
+            "type": "shell",
+            "command": "fnm",
+            "args": [
+                "use",
+                "${input:nodeVersion}"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "FNM Install Node Version",
+            "type": "shell",
+            "command": "fnm",
+            "args": [
+                "install",
+                "${input:nodeVersion}"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "FNM List Installed Versions",
+            "type": "shell",
+            "command": "fnm",
+            "args": [
+                "list"
+            ],
+            "isBackground": false
+        },
+
+        // -----------------
+        // Go
+        // -----------------
+        {
+            "label": "Go Mod Init",
+            "type": "shell",
+            "command": "go",
+            "args": [
+                "mod",
+                "init",
+                "${input:moduleName}"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Go Mod Tidy",
+            "type": "shell",
+            "command": "go",
+            "args": [
+                "mod",
+                "tidy"
+            ],
+            "isBackground": false
+        },
+
+        // -----------------
+        // Python
+        // -----------------
+        {
+            "label": "Pip Install Requirements",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "pip",
+                "install",
+                "-r",
+                "requirements.txt"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Pip Freeze",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "python -m pip freeze > requirements.txt"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Python Venv Create",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "-m",
+                "venv",
+                ".venv"
+            ],
+            "isBackground": false
+        },
+
+        // -----------------
+        // UV (Ultra Fast Python Package Installer)
+        // -----------------
+        {
+            "label": "UV Install Requirements",
+            "type": "shell",
+            "command": "uv",
+            "args": [
+                "pip",
+                "install",
+                "-r",
+                "requirements.txt"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "UV Freeze",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "uv pip freeze > requirements.txt"
+            ],
+            "isBackground": false
+        },
+
+        // -----------------
+        // Hugo
+        // -----------------
+        {
+            "label": "Hugo New Site",
+            "type": "shell",
+            "command": "hugo",
+            "args": [
+                "new",
+                "site",
+                "${input:siteName}"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Hugo New Post",
+            "type": "shell",
+            "command": "hugo",
+            "args": [
+                "new",
+                "posts/${input:postName}.md"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Hugo Server",
+            "type": "shell",
+            "command": "hugo",
+            "args": [
+                "server",
+                "-D"
+            ],
+            "isBackground": true
+        },
+        {
+            "label": "Hugo Build",
+            "type": "shell",
+            "command": "hugo",
+            "args": [],
+            "isBackground": false
+        },
+        {
+            "label": "Hugo Mod Init",
+            "type": "shell",
+            "command": "hugo",
+            "args": [
+                "mod",
+                "init",
+                "${input:moduleName}"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Hugo Mod Tidy",
+            "type": "shell",
+            "command": "hugo",
+            "args": [
+                "mod",
+                "tidy"
+            ],
+            "isBackground": false
+        },
+        {
+            "label": "Hugo Mod Get",
+            "type": "shell",
+            "command": "hugo",
+            "args": [
+                "mod",
+                "get"
+            ],
+            "isBackground": false
+        },
+
+        // -----------------
+        // Browser Preview - Linux
+        // -----------------
+        {
+            "label": "Open in Browser",
+            "type": "shell",
+            "command": "xdg-open",
+            "args": [
+                "http://localhost:${input:browserPort}"
+            ],
+            "isBackground": false,
+            "problemMatcher": []
+        },
+        {
+            "label": "Open Current File in Browser",
+            "type": "shell",
+            "command": "xdg-open",
+            "args": [
+                "${file}"
+            ],
+            "isBackground": false,
+            "problemMatcher": []
+        },
+        {
+            "label": "Open Project Folder in Browser",
+            "type": "shell",
+            "command": "xdg-open",
+            "args": [
+                "${workspaceFolder}/index.html"
+            ],
+            "isBackground": false,
+            "problemMatcher": []
+        },
+        {
+            "label": "Open Custom URL",
+            "type": "shell",
+            "command": "xdg-open",
+            "args": [
+                "${input:customUrl}"
+            ],
+            "isBackground": false,
+            "problemMatcher": []
+        }
+    ],
+
+    "inputs": [
+        {
+            "id": "moduleName",
+            "type": "promptString",
+            "description": "Enter Go module name"
+        },
+        {
+            "id": "siteName",
+            "type": "promptString",
+            "description": "Enter Hugo site name"
+        },
+        {
+            "id": "postName",
+            "type": "promptString",
+            "description": "Enter Hugo post name"
+        },
+        {
+            "id": "nodeVersion",
+            "type": "promptString",
+            "description": "Enter Node.js version (e.g., 22 or 22.14.0)"
+        },
+        {
+            "id": "browserPort",
+            "type": "promptString",
+            "description": "Enter the port to open in browser (e.g., 3000)",
+            "default": "3000"
+        },
+        {
+            "id": "customUrl",
+            "type": "promptString",
+            "description": "Enter the URL to open in browser",
+            "default": "https://Get-Winfig.github.io/winfig-docs/"
+        }
+    ]
+}

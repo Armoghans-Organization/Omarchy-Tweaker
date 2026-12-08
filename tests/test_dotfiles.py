@@ -139,6 +139,7 @@ def test_discover_bundled_dotfile_catalogs_includes_expected_catalogs(
         "Superfile",
         "Tig",
         "Tmux",
+        "Vscode",
         "Zellij",
         "Zsh",
         "git",

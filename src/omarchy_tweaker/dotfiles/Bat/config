@@ -37,7 +37,7 @@
 # ── PAGER ──────────────────────────────────────────────────────────────────
 # auto   = page only when the output is longer than the screen (a short file
 #          is just printed, like cat). "always" pages even 3-line files.
---paging=auto
+--paging=always
 
 # less flags:
 #   -R  keep colors     -F  quit if it fits on one screen     -K  quit on Ctrl-C

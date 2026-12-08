@@ -105,6 +105,7 @@ repos:
 
       - id: check-json
         name: "[CONFIG] Validate JSON"
+        exclude: ^src/omarchy_tweaker/dotfiles/Vscode/(settings|tasks)\.json$
         verbose: true
 
       - id: check-xml

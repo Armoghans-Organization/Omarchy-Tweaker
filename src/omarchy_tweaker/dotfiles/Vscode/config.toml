@@ -1,0 +1,5 @@
+[symlink]
+"settings.json" = "~/.config/Code/User/settings.json"
+"custom.css" = "~/.config/Code/User/custom.css"
+"custom.js" = "~/.config/Code/User/custom.js"
+"tasks.json" = "~/.config/Code/User/tasks.json"

@@ -11,11 +11,11 @@ This page explains what the `dotfiles` feature currently is, how it discovers ca
 how it applies them, and what safety behavior it provides.
 
 For day-to-day usage of the bundled Bat, Foot, Git, Lazygit, Tig, Tmux, Starship, Superfile,
-Zellij, and Zsh setups, see **[Bat Dotfiles](bat.md)**, **[Foot Dotfiles](foot.md)**,
+VSCode, Zellij, and Zsh setups, see **[Bat Dotfiles](bat.md)**, **[Foot Dotfiles](foot.md)**,
 **[Git Dotfiles](git.md)**, **[Lazygit Dotfiles](lazygit.md)**, **[Tig Dotfiles](tig.md)**,
 **[Tmux Dotfiles](tmux.md)**, **[Starship Dotfiles](starship.md)**,
-**[Superfile Dotfiles](superfile.md)**, **[Zellij Dotfiles](zellij.md)**, and
-**[Zsh Dotfiles](zsh.md)**.
+**[Superfile Dotfiles](superfile.md)**, **[VSCode Dotfiles](vscode.md)**,
+**[Zellij Dotfiles](zellij.md)**, and **[Zsh Dotfiles](zsh.md)**.
 
 !!! note "Current scope"
     The dotfile system is a bundled-catalog installer, not a general-purpose dotfile
