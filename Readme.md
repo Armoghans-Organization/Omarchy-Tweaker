@@ -69,6 +69,7 @@ A growing collection of tools and resources, including:
 * **Hyprland Configuration**: Bundled Lua files are linked into `~/.config/hypr/` and the workspaces module is loaded automatically.
 * **Dotfiles**: Bundled Bat, Foot, Git, Lazygit, Tig, Tmux, Starship, Superfile, Zellij, and Zsh configurations are linked into place, templates and private secrets are rendered, and SSH/GPG signing keys are prepared.
 * **Bundled Scripts**: Helper scripts are made executable and linked into `~/.local/bin/` so they are available on your PATH.
+* **Miscellaneous Assets**: Manual browser extension scripts, Dark Reader/Stylus imports, bookmark exports, and a wallpaper bootstrap script live under `miscellaneous/`.
 
 ## Platform Compatibility
 

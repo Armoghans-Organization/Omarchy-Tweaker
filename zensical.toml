@@ -25,6 +25,7 @@ nav = [
         {"Hyprland" = "hypr.md"},
         {"Dotfiles" = "dotfiles.md"},
         {"Bundled Scripts" = "scripts.md"},
+        {"Miscellaneous Assets" = "miscellaneous.md"},
         {"AI" = "ai.md"},
         {"Shutdown Patch" = "shutdown.md"},
         {"Cleanup" = "cleanup.md"},

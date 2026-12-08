@@ -19,6 +19,12 @@ omarchy-tweaker scripts
     Each entry in `~/.local/bin/` is a symlink back to the bundled file. Updating
     Omarchy Tweaker updates the commands available on your PATH automatically.
 
+!!! info "Bundled scripts vs. miscellaneous helpers"
+    This page covers only scripts in `src/omarchy_tweaker/script/` that are managed
+    by `omarchy-tweaker scripts`. Manual browser/bookmark/wallpaper helpers under
+    `miscellaneous/script/` are documented separately in
+    **[Miscellaneous Assets](miscellaneous.md)**.
+
 ## Bundled catalog
 
 The catalog is every regular, non-hidden file in `src/omarchy_tweaker/script/` at

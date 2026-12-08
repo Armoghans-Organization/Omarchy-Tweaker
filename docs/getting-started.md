@@ -137,6 +137,9 @@ sequence. Run `omarchy-tweaker dotfiles`, `omarchy-tweaker packages`,
 `omarchy-tweaker containers`, `omarchy-tweaker plugins`, `omarchy-tweaker hypr`, or
 `omarchy-tweaker scripts` directly when you want one feature without the earlier steps.
 
+Manual browser/wallpaper helpers and importable configs live under `miscellaneous/` and
+are documented in **[Miscellaneous Assets](miscellaneous.md)**; they are not run by the CLI.
+
 ### Explore commands
 
 ```bash

@@ -217,6 +217,14 @@ Each step can be skipped. See **[Getting Started](getting-started.md)** for the 
 
     [Open Bundled Scripts](scripts.md)
 
+-   :material-folder-open-outline: **Miscellaneous Assets**
+
+    ---
+
+    Manual browser imports, bookmarks, wallpaper bootstrap, and extension policy scripts.
+
+    [Open Miscellaneous Assets](miscellaneous.md)
+
 -   :material-sitemap-outline: **Architecture**
 
     ---
@@ -275,6 +283,7 @@ mindmap
       Plugins
       Hyprland
       Bundled Scripts
+      Miscellaneous Assets
       Cleanup
       Directories
     Project
