@@ -118,6 +118,7 @@ The default sequence is:
 2. **Snapshot** — asks whether to create a system snapshot with
    `omarchy snapshot create`.
 3. **Cleanup** — discovers installed Omarchy cleanup targets and asks what to remove.
+4. **Directories / Dotfiles / Packages / Rclone / Containers / Plugins / Hypr / Scripts** — each step asks before making changes (see [Commands](commands.md)).
 4. **Directories** — asks whether to create each missing workspace folder.
 5. **Dotfiles** — links bundled dotfiles, prepares SSH and GPG keys, and renders Git identity.
 6. **Packages** — offers the fixed Pacman and AUR package groups.

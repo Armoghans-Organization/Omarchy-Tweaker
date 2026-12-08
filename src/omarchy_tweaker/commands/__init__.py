@@ -13,6 +13,7 @@ from omarchy_tweaker.commands import (
     hypr,
     packages,
     plugins,
+    rclone,
     scripts,
     snapshot,
     welcome,
@@ -33,6 +34,7 @@ def register_commands(app: typer.Typer) -> None:
     hypr.register(app)
     packages.register(app)
     plugins.register(app)
+    rclone.register(app)
     scripts.register(app)
     snapshot.register(app)
     welcome.register(app)

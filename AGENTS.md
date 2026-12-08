@@ -51,7 +51,7 @@ The repository is in the **early implementation stage**.
 - The console entry point is implemented in `src/omarchy_tweaker_bootstrap/__init__.py` and delegates to `src/omarchy_tweaker/__init__.py`.
 - The Typer application is initialized in `src/omarchy_tweaker/cli.py`; the root callback shows the banner before every subcommand.
 - Individual commands live in separate modules under `src/omarchy_tweaker/commands/`.
-- The default invocation runs the ordered `DEFAULT_SEQUENCE` in `src/omarchy_tweaker/startup.py` without importing Typer; it currently shows the banner, offers the snapshot step, offers the cleanup step, offers the directory setup step, offers dotfile setup, offers package installation, offers container setup, offers plugin installation, offers Hyprland configuration, and then offers bundled script linking.
+- The default invocation runs the ordered `DEFAULT_SEQUENCE` in `src/omarchy_tweaker/startup.py` without importing Typer; it currently shows the banner, offers the snapshot step, offers the cleanup step, offers the directory setup step, offers dotfile setup, offers package installation, offers container setup, offers plugin installation, offers Hyprland configuration, offers rclone cloud storage setup, and then offers bundled script linking.
 - The `welcome` command displays the welcome screen explicitly through `src/omarchy_tweaker/screens/welcome.py`.
 - The `snapshot` command creates a system snapshot through `omarchy snapshot create`.
 - The `cleanup` command discovers installed Omarchy packages, web app launchers, TUI launchers, and Mise wrappers, presents separate selectable lists per type, and removes only the items the user explicitly selects and confirms.
@@ -65,6 +65,8 @@ The repository is in the **early implementation stage**.
 - The `scripts` command discovers every regular file bundled in `src/omarchy_tweaker/script/`, makes each one executable, and links it into `~/.local/bin/` after a single confirmation. Correct links are left alone; other entries at matching paths are replaced without backups. The bundled catalog currently contains `create-vm`, `macos-vm`, `setup-security-fingerprint`, `snapshot`, and `windows-vm`.
 
 - The `ai` command links bundled AI tool configs and shared agent assets from `src/omarchy_tweaker/AI/` (`~/.agent/AGENTS.md`, `~/.agent/skills/`, OpenCode config, Claude settings) after interactive selection, and can optionally pull selected local Ollama models with `ollama pull`.
+
+- The `rclone` command configures rclone cloud remotes (Google Drive, OneDrive, Dropbox, Proton Drive), verifies them, and can create/enable per-remote systemd user mount units under `/mnt/<remote>` with VFS caching, plus `~/.Cloud/<remote>` home symlinks.
 - Reusable UI, logging, metadata, and Rich error-handling utilities are implemented.
 
 Do not assume that a feature is implemented because it is described here, planned here, or referenced in this file. Treat any behavior not explicitly listed here as **not implemented**.
@@ -289,6 +291,7 @@ Before adding a dependency:
 │   │   │   ├── hypr.py          [IMPLEMENTED] Hyprland command wrapper.
 │   │   │   ├── packages.py      [IMPLEMENTED] Packages command wrapper.
 │   │   │   ├── plugins.py       [IMPLEMENTED] Plugins command wrapper.
+│   │   │   ├── rclone.py       [IMPLEMENTED] Rclone command wrapper.
 │   │   │   ├── scripts.py       [IMPLEMENTED] Scripts command wrapper.
 │   │   │   ├── snapshot.py      [IMPLEMENTED] Snapshot command wrapper.
 │   │   │   └── welcome.py       [IMPLEMENTED] Welcome command wrapper.
@@ -307,6 +310,7 @@ Before adding a dependency:
 │   │       ├── logger.py        [IMPLEMENTED] Session logging utilities.
 │   │       ├── packages.py      [IMPLEMENTED] Pacman and AUR package installation workflow.
 │   │       ├── plugins.py       [IMPLEMENTED] Plugin installation, patching, and shell config workflow.
+│   │       ├── rclone.py        [IMPLEMENTED] Rclone remote config and systemd mount workflow.
 │   │       ├── scripts.py       [IMPLEMENTED] Bundled script executable and symlink workflow.
 │   │       ├── snapshot.py      [IMPLEMENTED] Snapshot creation workflow.
 │   │       ├── system_info.py   [IMPLEMENTED] OS and hardware information helpers.

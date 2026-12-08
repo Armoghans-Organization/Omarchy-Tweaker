@@ -18,6 +18,7 @@ Complete reference for the currently implemented Omarchy Tweaker commands.
 | `directories` | Yes | Yes | — |
 | `dotfiles` | Yes | Yes | — |
 | `packages` | Yes | Yes | — |
+| `rclone` | Yes | Yes | — |
 | `containers` | Yes | Yes | — |
 | `plugins` | Yes | Yes | — |
 | `hypr` | Yes | Yes | — |
@@ -46,6 +47,9 @@ flowchart TD
     B -- packages --> P{TTY?}
     P -- Yes --> Q[Select, confirm, install]
     P -- No --> R[Skip with warning]
+    B -- rclone --> AK{TTY?}
+    AK -- Yes --> AL[Configure remotes, optionally create systemd mounts]
+    AK -- No --> AM[Skip with warning]
     B -- containers --> S{TTY?}
     S -- Yes --> T[Select, prepare, configure Caddy, start containers]
     S -- No --> U[Skip with warning]
@@ -73,7 +77,7 @@ omarchy-tweaker [OPTIONS] COMMAND [ARGS]...
 
 | Behavior | Details |
 |:--|:--|
-| No arguments | Runs the default sequence: banner, snapshot, cleanup, directories, dotfiles, packages, containers, plugins, hypr, and scripts. |
+| No arguments | Runs the default sequence: banner, snapshot, cleanup, directories, dotfiles, packages, rclone, containers, plugins, hypr, and scripts. |
 | With a subcommand | Shows the banner, then runs the selected command. |
 | `--help` | Shows global help and the available commands. |
 | Completion | Disabled. |
@@ -105,7 +109,7 @@ omarchy-tweaker [OPTIONS] COMMAND [ARGS]...
 | Code | Meaning |
 |:--:|:--|
 | `0` | The command completed, or the step was skipped safely. |
-| `1` | A selected operation failed, such as snapshot creation, item removal, directory creation, dotfile setup, package installation, container setup, plugin installation, Hyprland configuration, script linking, or AI setup. |
+| `1` | A selected operation failed, such as snapshot creation, item removal, directory creation, dotfile setup, package installation, rclone setup, container setup, plugin installation, Hyprland configuration, script linking, or AI setup. |
 
 A skipped step is not a failure. For example, declining a snapshot, running cleanup without a TTY, declining every directory, declining dotfile setup, selecting no packages, selecting no containers, selecting no
 plugins, declining the Hyprland configuration, declining script linking, or declining AI setup exits successfully.
@@ -724,6 +728,37 @@ omarchy-tweaker --help
 - [Bundled Scripts](scripts.md)
 - [Troubleshooting](troubleshooting.md)
 
+
+## `rclone`
+
+Configure rclone cloud storage remotes and optional systemd user mounts.
+
+```bash
+omarchy-tweaker rclone
+```
+
+`rclone` has no command-line options.
+
+### Behavior
+
+1. Checks for `rclone` and offers to install it with `pacman` if missing.
+2. Warns if `fusermount3` is missing (mounts need `fuse3`).
+3. Lets you add cloud accounts interactively (Google Drive, OneDrive, Dropbox, Proton Drive).
+4. For OAuth providers, runs `rclone authorize ...` and stores the token via `rclone config create`.
+5. For Proton Drive, prompts for username/password (and optional 2FA) without echoing secrets.
+6. Verifies remotes with `rclone lsd <remote>:`.
+7. Optionally creates per-remote systemd user mount units under `~/.config/systemd/user/` and enables them.
+
+Mounts use VFS full cache (`5G`, `72h`) at `/mnt/<remote>` and also create `~/.Cloud/<remote>` symlinks for quick access.
+
+### Requirements
+
+- An interactive TTY.
+- `sudo` for rclone install (if needed) and creating `/mnt/<remote>` mountpoints.
+- `rclone` on `PATH` (or install when prompted).
+- `fusermount3`/`fuse3` for mounts.
+
+See **[Rclone](rclone.md)** for details and safety notes.
 
 ## `ai`
 
