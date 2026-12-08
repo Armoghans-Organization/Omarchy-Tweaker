@@ -598,6 +598,24 @@ sequenceDiagram
     User->>Logs: Read recent log
 ```
 
+## Zsh helper shows `exec: "command": executable file not found in $PATH`
+
+Some bundled Zsh helpers use `_gum_spin`, which wraps `gum spin`. `gum spin` executes an
+argument vector directly (not through a shell), so passing the shell builtin name `command`
+as the command to run fails with:
+
+```text
+exec: "command": executable file not found in $PATH
+```
+
+This can affect helpers like `gpush`, `gpull`, `gfetch`, and other custom functions.
+
+**Fix:**
+
+- Re-apply the latest bundled Zsh dotfiles (`omarchy-tweaker dotfiles`) and reload your shell.
+  The bundled `_gum_spin` now ignores a leading `command` builtin before calling `gum spin`.
+- Or remove the literal `command` word when passing a normal executable to `_gum_spin`.
+
 ## Still stuck?
 
 Collect the following before opening an issue:

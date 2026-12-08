@@ -7,7 +7,7 @@ _git_require() { _git_repo || { _gum_error "󰊢  Not a git repository"; return 
 
 _gfetch() { _git_require || return 1; _gum_spin "Fetching remotes" command git fetch --prune --tags "$@" && _gum_ok "Fetch complete"; }
 _gpull()  { _git_require || return 1; _gum_spin "Pulling changes" command git pull --ff-only "$@" && _gum_ok "Pull complete"; }
-_gpush()  { _git_require || return 1; _gum_spin "Pushing commits" command git push "$@" && _gum_ok "Push complete"; }
+_gpush()  { _git_require || return 1; _gum_spin "Pushing commits" git push "$@" && _gum_ok "Push complete"; }
 
 _gclone() {
     local repo="${1:-}"

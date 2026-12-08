@@ -54,6 +54,6 @@ def test_render_mount_unit_contains_expected_values() -> None:
 
 
 def test_rclone_result_values() -> None:
-    assert RcloneResult.COMPLETED == "completed"
-    assert RcloneResult.SKIPPED == "skipped"
-    assert RcloneResult.FAILED == "failed"
+    assert RcloneResult.COMPLETED.value == "completed"
+    assert RcloneResult.SKIPPED.value == "skipped"
+    assert RcloneResult.FAILED.value == "failed"

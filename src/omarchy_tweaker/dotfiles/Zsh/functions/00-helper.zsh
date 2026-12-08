@@ -214,6 +214,11 @@ _gum_filter() {
 _gum_spin() {
     local title="${1:-Working...}"; shift
     if _has_gum && _is_tty; then
+        # gum execs argv directly; shell builtins like `command` are not executables.
+        if [[ "${1-}" == command ]]; then
+            shift
+            while [[ "${1-}" == -[pvV] ]]; do shift; done
+        fi
         command gum spin --spinner dot --spinner.foreground "$(_ui_c select)" --title.foreground "$(_ui_c info)" --title "󰔟  $title" -- "$@"
     else
         _gum_info "󰔟  $title..."
