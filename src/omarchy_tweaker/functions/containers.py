@@ -704,10 +704,10 @@ def connect_omniroute_cli(
     ).strip().casefold() == "true"
     existing_key = os.environ.get(OMNIROUTE_CLI_API_KEY_ENV)
 
-    ui.section(
-        "OmniRoute CLI Connection",
+    ui.subsection(
+        "OmniRoute CLI connection",
         subtitle="Point the host CLI at the container API.",
-        icon=ui.ICONS.chevron,
+        icon=ui.ICONS.note,
     )
     ui.info(f"OmniRoute API: {base_url}")
 
@@ -838,8 +838,8 @@ def show_bootstrap_token(
         The bootstrap token when found, otherwise ``None``.
     """
     onboarding_url = _onboarding_url(runtime_directory)
-    ui.section(
-        "OmniRoute Bootstrap Token",
+    ui.subsection(
+        "OmniRoute bootstrap token",
         subtitle="One-time token required by the onboarding wizard.",
         icon=ui.ICONS.tag,
     )
@@ -970,20 +970,11 @@ def _backup_path(path: Path) -> Path | None:
 
 def _create_symlink(source: Path, destination: Path) -> bool:
     try:
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        if destination.is_symlink():
-            try:
-                if destination.resolve() == source.resolve():
-                    return True
-            except OSError:
-                pass
-            destination.unlink()
-        elif destination.exists():
-            backup = _backup_path(destination)
-            if backup is None:
-                return False
-            _log_info("Backed up %s to %s", destination, backup)
-        os.symlink(source, destination)
+        from omarchy_tweaker.functions.filesystem import ensure_symlink
+
+        result = ensure_symlink(source, destination, backup=True)
+        if result.backup is not None:
+            _log_warning("Backed up %s to %s.", destination, result.backup)
     except OSError as exc:
         _log_error("Could not link %s to %s: %s", source, destination, exc)
         return False
@@ -1854,11 +1845,21 @@ def run_containers_step(
     if logger is not None:
         logger.info("Container setup step started.")
 
-    ui.section(
-        "Docker Containers",
-        subtitle="Prepare Docker Compose projects and Caddy reverse proxies.",
-        icon=ui.ICONS.package,
+    ui.section("Docker Containers", icon=ui.ICONS.package)
+    ui.subsection(
+        "What will happen",
+        subtitle="Prepare and start selected Docker Compose projects.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Prepares selected projects under ~/Projects/Containers from bundled definitions.",
+            "Creates .env files, links Caddy routes, and resolves container-name conflicts.",
+            "Starts selected services with Docker Compose and reports access details.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     if not ui.is_interactive():
         if logger is not None:

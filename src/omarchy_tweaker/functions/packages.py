@@ -291,11 +291,21 @@ def run_packages_step(*, groups: Sequence[PackageGroupSpec] = PACKAGE_GROUPS) ->
     if logger is not None:
         logger.info("Package installation step started.")
 
-    ui.section(
-        "Package Installation",
-        subtitle="Install selected Pacman and AUR packages.",
-        icon=ui.ICONS.package,
+    ui.section("Package Installation", icon=ui.ICONS.package)
+    ui.subsection(
+        "What will happen",
+        subtitle="Select and install Pacman and AUR packages.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Shows curated Pacman and AUR package groups separately.",
+            "Installs only selected packages (--needed, no reinstalls).",
+            "Runs installs in a virtual terminal with progress; sudo may be required.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     if not ui.is_interactive():
         if logger is not None:

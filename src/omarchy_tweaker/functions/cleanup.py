@@ -524,11 +524,21 @@ def run_cleanup_step(
     if logger is not None:
         logger.info("Cleanup step started.")
 
-    ui.section(
-        "Cleanup",
-        subtitle="Remove installed Omarchy packages, web apps, TUIs, and Mise wrappers.",
-        icon=ui.ICONS.package,
+    ui.section("Cleanup", icon=ui.ICONS.warning)
+    ui.subsection(
+        "What will happen",
+        subtitle="Review and remove selected preinstalled Omarchy apps and wrappers.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Scans installed packages, web apps, TUIs, and Mise wrappers.",
+            "Shows each category separately so you can pick exactly what to remove.",
+            "Removes only items you explicitly select and confirm.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     items = available_cleanup_items(
         applications_dir=applications_dir,

@@ -120,15 +120,10 @@ def link_script(source: Path, destination: Path) -> bool:
     Raises:
         OSError: If the existing target cannot be removed or the link fails.
     """
-    resolved_source = source.resolve()
-    if destination.is_symlink() and destination.resolve() == resolved_source:
-        return False
+    from omarchy_tweaker.functions.filesystem import ensure_symlink
 
-    if destination.exists() or destination.is_symlink():
-        destination.unlink()
-
-    destination.symlink_to(resolved_source)
-    return True
+    result = ensure_symlink(source, destination, backup=False)
+    return result.changed
 
 
 def _has_conflict(source: Path, destination: Path) -> bool:
@@ -154,11 +149,21 @@ def run_scripts_step(
     """
     _log_info("Bundled script step started.")
 
-    ui.section(
-        "Bundled Scripts",
-        subtitle="Link the bundled helper scripts into ~/.local/bin.",
-        icon=ui.ICONS.terminal,
+    ui.section("Bundled Scripts", icon=ui.ICONS.terminal)
+    ui.subsection(
+        "What will happen",
+        subtitle="Make bundled helper scripts executable and link them into ~/.local/bin.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Discovers bundled helper scripts shipped with Omarchy Tweaker.",
+            "Marks them executable and links them into ~/.local/bin/.",
+            "Leaves correct existing links untouched; replaces conflicting same-name paths.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     source_directory = source if source is not None else get_script_source_directory()
     bin_directory = get_bin_directory(home)

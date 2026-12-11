@@ -167,7 +167,7 @@ def test_bundled_bat_catalog_exposes_expected_symlink(
     config_text = (source / "Bat" / "config").read_text(encoding="utf-8")
     assert '--theme="Catppuccin Macchiato"' in config_text
     assert '--style="numbers,changes,header,grid,snip"' in config_text
-    assert "--paging=auto" in config_text
+    assert "--paging=always" in config_text
     assert '--pager="less -RFKX -i -j.5 --mouse --wheel-lines=3"' in config_text
     active_options = [
         line.strip()
@@ -395,7 +395,9 @@ def test_link_dotfile_restores_backup_when_symlink_fails(
     destination = tmp_path / "destination"
     destination.write_text("old", encoding="utf-8")
 
-    original_backup = dotfiles_module._backup_path
+    from omarchy_tweaker.functions import filesystem as filesystem_module
+
+    original_backup = filesystem_module.backup_path
     backups: list[Path] = []
 
     def record_backup(path: Path) -> Path:
@@ -403,10 +405,10 @@ def test_link_dotfile_restores_backup_when_symlink_fails(
         backups.append(backup)
         return backup
 
-    def fail_symlink(self: Path, target: str | Path) -> Path:
+    def fail_symlink(self: Path, target: str | Path) -> None:
         raise OSError("symlink blocked")
 
-    monkeypatch.setattr(dotfiles_module, "_backup_path", record_backup)
+    monkeypatch.setattr(filesystem_module, "backup_path", record_backup)
     monkeypatch.setattr(Path, "symlink_to", fail_symlink)
 
     with pytest.raises(OSError, match="symlink blocked"):

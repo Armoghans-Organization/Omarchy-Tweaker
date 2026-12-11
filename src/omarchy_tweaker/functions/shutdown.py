@@ -108,8 +108,10 @@ def _regenerate_initramfs() -> None:
     _log_info("Regenerating initramfs with limine-mkinitcpio.")
     ui.info("Regenerating initramfs with limine-mkinitcpio...")
     try:
-        result = _run(
+        returncode = ui.run_command_with_progress(
             ["sudo", LIMINE_MKINITCPIO],
+            title="Initramfs",
+            description="Regenerating initramfs",
             timeout=MKINITCPIO_TIMEOUT_SECONDS,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
@@ -117,12 +119,9 @@ def _regenerate_initramfs() -> None:
         ui.warning(f"limine-mkinitcpio failed to run: {exc}")
         return
 
-    if result.returncode != 0:
-        details = _command_output(result)
-        _log_warning("limine-mkinitcpio exited with status %s: %s", result.returncode, details)
-        ui.warning("limine-mkinitcpio exited with an error.")
-        if details:
-            ui.note(details[-500:])
+    if returncode != 0:
+        _log_warning("limine-mkinitcpio exited with status %s", returncode)
+        ui.warning("limine-mkinitcpio exited with an error. Review the terminal output above.")
         return
 
     ui.success("Initramfs regenerated.")
@@ -136,22 +135,26 @@ def run_shutdown_patch_step() -> ShutdownPatchResult:
     """
     _log_info("Shutdown patch step started.")
 
-    ui.section(
-        "Shutdown Patch (intel_iommu=off)",
-        subtitle="For laptops with improper shutdown/reboot (advanced).",
-        icon=ui.ICONS.warning,
+    ui.section("Shutdown Patch", icon=ui.ICONS.warning)
+    ui.subsection(
+        "What will happen",
+        subtitle="Optional Limine workaround for laptops with improper shutdown/reboot.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Writes a Limine drop-in to disable Intel IOMMU (intel_iommu=off).",
+            "Regenerates initramfs when limine-mkinitcpio is available.",
+            "Advanced/optional: apply only for affected laptops and after confirmation.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
     ui.info("Intended for laptops like ThinkPad T460 with improper shutdown/reboot.")
-    ui.warning("WARNING: ADVANCED SYSTEM-LEVEL CHANGE")
-    ui.warning("This patch modifies your boot configuration.")
-    ui.warning("It disables Intel IOMMU using: intel_iommu=off")
-    ui.warning("This may affect virtualization, PCI passthrough, and device isolation.")
-    ui.warning("Only apply this if you are experiencing shutdown or power-off issues.")
-    ui.warning("Do not apply this as a general performance tweak.")
-    ui.warning(
-        "If this does not fix your shutdown issue, remove the patch and"
-        "restore your previous configuration."
-    )
+    ui.warning("Advanced system-level change: modifies boot configuration.")
+    ui.warning("Disables Intel IOMMU (intel_iommu=off); may affect virtualization/passthrough.")
+    ui.warning("Apply only for affected laptops. Remove the patch if it does not help.")
+    ui.spacer()
 
     if not ui.is_interactive():
         _log_info("Shutdown patch skipped: no interactive terminal.")

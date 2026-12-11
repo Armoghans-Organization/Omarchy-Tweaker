@@ -100,11 +100,21 @@ def run_snapshot_step(*, assume_yes: bool = False) -> SnapshotResult:
     if logger is not None:
         logger.info("Snapshot step started (assume_yes=%s).", assume_yes)
 
-    ui.section(
-        "System Snapshot",
+    ui.section("System Snapshot", icon=ui.ICONS.clock)
+    ui.subsection(
+        "What will happen",
         subtitle="Create a restore point before changing system configuration.",
-        icon=ui.ICONS.gear,
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Runs `omarchy snapshot create` to capture a restore point.",
+            "Recommended before package, config, or system changes.",
+            "You can skip this step if you already have a recent snapshot.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     if not assume_yes:
         if not ui.is_interactive():

@@ -769,6 +769,28 @@ def test_virtual_terminal_keeps_fixed_height_and_latest_lines() -> None:
         assert value in panel.renderable.plain
 
 
+def test_virtual_terminal_scroll_controls_viewport() -> None:
+    console, _ = _make_console(width=100)
+    terminal = ui.VirtualTerminal(height=2, max_lines=10, console=console)
+
+    for index in range(5):
+        terminal.writeline(f"line {index}")
+
+    assert terminal.follows_tail is True
+    assert terminal.visible_lines == ("line 3", "line 4")
+
+    terminal.scroll_up(2)
+    assert terminal.follows_tail is False
+    assert terminal.visible_lines == ("line 1", "line 2")
+
+    terminal.scroll_down(1)
+    assert terminal.visible_lines == ("line 2", "line 3")
+
+    terminal.scroll_to_bottom()
+    assert terminal.follows_tail is True
+    assert terminal.visible_lines == ("line 3", "line 4")
+
+
 def test_virtual_terminal_pads_to_fixed_height() -> None:
     console, _ = _make_console()
     terminal = ui.VirtualTerminal(height=4, console=console)

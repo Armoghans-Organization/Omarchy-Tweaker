@@ -372,22 +372,13 @@ def _ensure_cloud_link(remote: str, mountpoint: Path) -> tuple[bool, str]:
     except OSError as exc:
         return False, f"could not create {CLOUD_LINK_ROOT}: {exc}"
 
-    if link.is_symlink():
-        try:
-            if link.readlink() == mountpoint:
-                return True, ""
-        except OSError:
-            # Broken/unreadable symlink; replace it.
-            pass
-        try:
-            link.unlink()
-        except OSError as exc:
-            return False, f"could not replace existing symlink {link}: {exc}"
-    elif link.exists():
+    if link.exists() and not link.is_symlink():
         return False, f"{link} exists and is not a symlink; not overwriting"
 
     try:
-        link.symlink_to(mountpoint, target_is_directory=True)
+        from omarchy_tweaker.functions.filesystem import ensure_symlink
+
+        ensure_symlink(mountpoint, link, backup=False)
     except OSError as exc:
         return False, f"could not create symlink {link}: {exc}"
     return True, ""
@@ -477,11 +468,21 @@ def run_rclone_step() -> RcloneResult:
     """Configure rclone remotes and optional systemd user mounts."""
     _log_info("Rclone setup step started.")
 
-    ui.section(
-        "Rclone Cloud Storage",
-        subtitle="Configure cloud accounts and optional login mounts.",
-        icon=ui.ICONS.package,
+    ui.section("Rclone Cloud Storage", icon=ui.ICONS.rocket)
+    ui.subsection(
+        "What will happen",
+        subtitle="Configure cloud remotes and optional systemd mount units.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Installs rclone if missing and configures selected cloud remotes.",
+            "Verifies each remote, then optionally creates systemd mount units.",
+            "Creates /mnt and ~/.Cloud symlinks for mounted remotes when enabled.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     if not ui.is_interactive():
         _log_info("Rclone setup skipped: no interactive terminal.")

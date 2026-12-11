@@ -13,6 +13,7 @@ to test with a recording console. When omitted, the shared console returned by
 
 from __future__ import annotations
 
+import os
 import queue
 import shlex
 
@@ -20,6 +21,7 @@ import shlex
 import subprocess  # nosec B404
 import sys
 import threading
+import tomllib
 from collections import deque
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence, Sized
 from contextlib import contextmanager
@@ -89,10 +91,32 @@ class Icons(BaseModel):
     rocket: str = "\uf135"
     package: str = "\uf1b2"
     folder: str = "\uf07b"
+    folder_open: str = "\uf07c"
     file: str = "\uf15b"
     terminal: str = "\uf120"
     linux: str = "\uf17c"
     star: str = "\uf005"
+    cloud: str = "\uf0c2"
+    docker: str = "\uf308"
+    download: str = "\uf019"
+    link: str = "\uf0c1"
+    key: str = "\uf084"
+    trash: str = "\uf1f8"
+    skip: str = "\uf05e"
+    play: str = "\uf04b"
+    dotfiles: str = "\uf15c"
+    ai: str = "\uee0d"
+    config: str = "\uf1c9"
+    search: str = "\uf002"
+    list: str = "\uf0ca"
+    shield: str = "\uf132"
+    bolt: str = "\uf0e7"
+    sync: str = "\uf021"
+    check_circle: str = "\uf058"
+    cross_circle: str = "\uf057"
+    step: str = "\uf0ae"
+    git: str = "\ue702"
+    palette: str = "\uf1fc"
 
 
 class Theme(BaseModel):
@@ -192,8 +216,205 @@ class TreeNode(BaseModel):
     style: str | None = None
 
 
+def _hex(color: str | None, fallback: str) -> str:
+    if not isinstance(color, str):
+        return fallback
+    value = color.strip()
+    if not value:
+        return fallback
+    if not value.startswith("#"):
+        value = f"#{value}"
+    if len(value) not in {4, 7}:
+        return fallback
+    try:
+        Color.parse(value)
+    except Exception:
+        return fallback
+    return value
+
+
+THEME_SOURCE: Path | None = None
+
+
+def _theme_candidates() -> list[Path]:
+    candidates: list[Path] = []
+    env_path = os.environ.get("OMARCHY_THEME_PATH")
+    if env_path:
+        base = Path(env_path).expanduser()
+        candidates.append(base / "colors.toml")
+        candidates.append(base)
+
+    home = Path.home()
+    current_dirs = [
+        home / ".config/omarchy/current/theme",
+        home / ".local/share/omarchy/current/theme",
+        home / ".local/state/omarchy/current/theme",
+        Path("/usr/share/omarchy/current/theme"),
+    ]
+    for base in current_dirs:
+        candidates.append(base / "colors.toml")
+        candidates.append(base / "theme.toml")
+        try:
+            resolved = base.resolve()
+        except Exception:
+            resolved = base
+        if resolved != base:
+            candidates.append(resolved / "colors.toml")
+            candidates.append(resolved / "theme.toml")
+
+    candidates.extend(
+        [
+            home / ".config/omarchy/current/colors.toml",
+            home / ".local/share/omarchy/current/colors.toml",
+        ]
+    )
+
+    seen: set[Path] = set()
+    unique: list[Path] = []
+    for path in candidates:
+        if path in seen:
+            continue
+        seen.add(path)
+        unique.append(path)
+    return unique
+
+
+def _load_omarchy_colors() -> dict[str, str]:
+    global THEME_SOURCE
+    for path in _theme_candidates():
+        try:
+            if not path.is_file():
+                continue
+            data = tomllib.loads(path.read_text(encoding="utf-8"))
+        except (OSError, tomllib.TOMLDecodeError):
+            continue
+        if not isinstance(data, dict):
+            continue
+        flat = {str(k): str(v) for k, v in data.items() if isinstance(v, str)}
+        nested = data.get("colors")
+        if isinstance(nested, dict):
+            for k, v in nested.items():
+                if isinstance(v, str) and str(k) not in flat:
+                    flat[str(k)] = v
+        if flat:
+            THEME_SOURCE = path
+            return flat
+    return {}
+
+
+def get_theme_source() -> Path | None:
+    """Return the Omarchy theme file used for UI colors, if any."""
+    return THEME_SOURCE
+
+
+def _build_theme(colors: dict[str, str]) -> Theme:
+    if not colors:
+        return Theme()
+
+    fg = _hex(colors.get("foreground") or colors.get("fg"), "#e5e7eb")
+    muted = _hex(colors.get("muted") or colors.get("dark_fg"), "#94a3b8")
+    accent = _hex(colors.get("accent") or colors.get("blue"), "#22d3ee")
+    accent2 = _hex(colors.get("magenta") or colors.get("bright_magenta"), accent)
+    green = _hex(colors.get("green") or colors.get("bright_green"), "#22c55e")
+    red = _hex(colors.get("red") or colors.get("bright_red"), "#ef4444")
+    yellow = _hex(
+        colors.get("yellow") or colors.get("orange") or colors.get("bright_yellow"), "#f59e0b"
+    )
+    blue = _hex(colors.get("blue") or colors.get("cyan") or colors.get("bright_blue"), "#3b82f6")
+    cyan = _hex(colors.get("cyan") or colors.get("bright_cyan") or accent, "#06b6d4")
+    selection = _hex(colors.get("selection") or colors.get("lighter_bg"), "#374151")
+    lighter_bg = _hex(colors.get("lighter_bg") or colors.get("selection"), selection)
+
+    gradient_candidates = [
+        accent,
+        accent2,
+        cyan,
+        blue,
+        green,
+        yellow,
+        _hex(colors.get("orange"), red),
+        red,
+    ]
+    # keep unique while preserving order
+    seen: set[str] = set()
+    gradient: list[str] = []
+    for color in gradient_candidates:
+        key = color.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        gradient.append(color)
+    if len(gradient) < 2:
+        gradient = list(Theme().banner_gradient)
+
+    return Theme(
+        primary=f"bold {accent}",
+        accent=f"bold {accent2}",
+        success=green,
+        error=red,
+        warning=yellow,
+        info=blue,
+        debug=f"dim {muted}",
+        note=cyan,
+        text=fg,
+        muted=muted,
+        border=accent,
+        badge=f"bold {fg} on {lighter_bg}",
+        banner_gradient=tuple(gradient),
+    )
+
+
+def _build_prompt_style(theme: Theme) -> dict[str, str]:
+    # Prompt style expects plain colors/style tokens.
+    accent = theme.border
+    ok = theme.success
+    answer = theme.accent.replace("bold ", "")
+    text = theme.text
+    muted = theme.muted
+    pointer = answer
+    danger = theme.error
+    return {
+        "questionmark": f"bold {accent}",
+        "answermark": f"bold {ok}",
+        "answer": answer,
+        "input": text,
+        "question": f"bold {text}",
+        "instruction": muted,
+        "pointer": f"bold {pointer}",
+        "checkbox": f"bold {ok}",
+        "marker": f"bold {theme.warning}",
+        "validator": danger,
+        "fuzzy_border": accent,
+        "fuzzy_match": pointer,
+    }
+
+
+def _build_prompt_toolkit_style(theme: Theme, colors: dict[str, str]) -> PromptToolkitStyle:
+    accent = theme.border
+    text = theme.text
+    muted = theme.muted
+    menu_bg = _hex(
+        colors.get("lighter_bg") or colors.get("selection") or colors.get("background"), "#1f2937"
+    )
+    return PromptToolkitStyle.from_dict(
+        {
+            "prompt": f"bold {accent}",
+            "": text,
+            "bottom-toolbar": muted,
+            "bottom-toolbar.text": muted,
+            "completion-menu.completion": f"{text} bg:{menu_bg}",
+            "completion-menu.completion.current": f"bold {text} bg:{accent}",
+            "completion-menu.meta.completion": f"{muted} bg:{menu_bg}",
+            "completion-menu.meta.completion.current": f"{text} bg:{accent}",
+        }
+    )
+
+
+OMARCHY_COLORS: dict[str, str] = _load_omarchy_colors()
 ICONS: Final = Icons()
-THEME: Final = Theme()
+THEME: Theme = _build_theme(OMARCHY_COLORS)
+PROMPT_STYLE: dict[str, str] = _build_prompt_style(THEME)
+PROMPT_TOOLKIT_STYLE: PromptToolkitStyle = _build_prompt_toolkit_style(THEME, OMARCHY_COLORS)
 
 
 class VirtualTerminalConfig(BaseModel):
@@ -213,34 +434,6 @@ class VirtualTerminalConfig(BaseModel):
             raise ValueError("max_lines must be greater than or equal to height.")
         return self
 
-
-PROMPT_STYLE: Final[dict[str, str]] = {
-    "questionmark": "bold #22d3ee",
-    "answermark": "bold #22c55e",
-    "answer": "#a78bfa",
-    "input": "#e5e7eb",
-    "question": "bold #e5e7eb",
-    "instruction": "#94a3b8",
-    "pointer": "bold #f472b6",
-    "checkbox": "bold #22c55e",
-    "marker": "bold #fbbf24",
-    "validator": "#f87171",
-    "fuzzy_border": "#22d3ee",
-    "fuzzy_match": "#f472b6",
-}
-
-PROMPT_TOOLKIT_STYLE: Final = PromptToolkitStyle.from_dict(
-    {
-        "prompt": "bold #22d3ee",
-        "": "#e5e7eb",
-        "bottom-toolbar": "#94a3b8",
-        "bottom-toolbar.text": "#94a3b8",
-        "completion-menu.completion": "#e5e7eb bg:#111827",
-        "completion-menu.completion.current": "#0f172a bg:#22d3ee",
-        "completion-menu.meta.completion": "#94a3b8 bg:#111827",
-        "completion-menu.meta.completion.current": "#0f172a bg:#22d3ee",
-    }
-)
 
 BANNER_ART: Final[tuple[str, ...]] = (
     "██████╗ ███╗   ███╗ █████╗ ██████╗  ██████╗██╗  ██╗██╗   ██╗    "
@@ -458,6 +651,45 @@ def rule(title: str | None = None, *, console: Console | None = None) -> None:
     _resolve_console(console).rule(title or "", style=THEME.border, align="left")
 
 
+_STEP_CONTEXT: dict[str, int | str | None] = {"step": None, "total": None, "name": None}
+
+
+def set_step_context(*, step: int | None, total: int | None, name: str | None = None) -> None:
+    """Set the current step context shown by the next section."""
+    _STEP_CONTEXT["step"] = step
+    _STEP_CONTEXT["total"] = total
+    _STEP_CONTEXT["name"] = name
+
+
+def clear_step_context() -> None:
+    """Clear the current step context."""
+    set_step_context(step=None, total=None, name=None)
+
+
+def spacer(lines: int = 1, *, console: Console | None = None) -> None:
+    """Print vertical spacing."""
+    output = _resolve_console(console)
+    for _ in range(max(0, lines)):
+        output.print()
+
+
+def subsection(
+    title: str,
+    *,
+    subtitle: str | None = None,
+    icon: str = ICONS.pointer,
+    console: Console | None = None,
+) -> None:
+    """Print a compact subsection heading."""
+    output = _resolve_console(console)
+    heading = Text("  ")
+    heading.append(f"{icon} ", style=THEME.accent)
+    heading.append(title, style=f"bold {THEME.text}")
+    output.print(heading)
+    if subtitle is not None:
+        output.print(Text(f"    {subtitle}", style=THEME.muted))
+
+
 def section(
     title: str,
     *,
@@ -468,14 +700,23 @@ def section(
     """Print a section heading with an optional subtitle."""
     output = _resolve_console(console)
 
+    step = _STEP_CONTEXT.get("step")
+    total = _STEP_CONTEXT.get("total")
+    show_step = isinstance(step, int) and isinstance(total, int)
+
+    output.print()
+    output.print(Rule(style=THEME.border, align="left"))
     heading = Text()
     heading.append(f"{icon} ", style=THEME.accent)
     heading.append(title.upper(), style=THEME.primary)
-
-    output.print()
-    output.print(Rule(heading, style=THEME.border, align="left"))
+    if show_step:
+        heading.append("  ", style=THEME.muted)
+        heading.append(f"{ICONS.step} Step {step}/{total}", style=THEME.muted)
+        clear_step_context()
+    output.print(heading)
     if subtitle is not None:
-        output.print(Text(f"  {subtitle}", style=THEME.muted))
+        output.print(Text(f"  {ICONS.note} {subtitle}", style=THEME.muted))
+    output.print()
 
 
 def panel(
@@ -670,7 +911,7 @@ def syntax(
             code,
             language,
             line_numbers=line_numbers,
-            theme="monokai",
+            theme="ansi_dark",
             word_wrap=True,
         )
     )
@@ -862,6 +1103,8 @@ class VirtualTerminal:
         self._line_count = 0
         self._live: Live | None = None
         self._live_renderable: RenderableType | None = None
+        self._scroll_offset = 0
+        self._follow_tail = True
 
     @property
     def height(self) -> int:
@@ -881,7 +1124,48 @@ class VirtualTerminal:
     @property
     def visible_lines(self) -> tuple[str, ...]:
         """Return the lines currently visible in the terminal."""
-        return tuple(line.plain for line in list(self._buffer)[-self.config.height :])
+        lines = list(self._buffer)
+        window = self._visible_window(lines)
+        return tuple(line.plain for line in window)
+
+    @property
+    def scroll_offset(self) -> int:
+        """How many lines the view is scrolled back from the latest output."""
+        return self._scroll_offset
+
+    @property
+    def follows_tail(self) -> bool:
+        """Whether the terminal follows the newest output."""
+        return self._follow_tail
+
+    def _visible_window(self, lines: list[Text]) -> list[Text]:
+        max_offset = max(0, len(lines) - self.config.height)
+        if self._follow_tail:
+            self._scroll_offset = 0
+            start = max_offset
+        else:
+            self._scroll_offset = min(max(0, self._scroll_offset), max_offset)
+            start = max(0, max_offset - self._scroll_offset)
+        return lines[start : start + self.config.height]
+
+    def scroll_up(self, lines: int = 1) -> None:
+        """Scroll the viewport up by the given number of lines."""
+        self._follow_tail = False
+        self._scroll_offset = max(0, self._scroll_offset + max(1, lines))
+        self.refresh()
+
+    def scroll_down(self, lines: int = 1) -> None:
+        """Scroll the viewport down by the given number of lines."""
+        self._scroll_offset = max(0, self._scroll_offset - max(1, lines))
+        if self._scroll_offset == 0:
+            self._follow_tail = True
+        self.refresh()
+
+    def scroll_to_bottom(self) -> None:
+        """Resume following the newest output."""
+        self._follow_tail = True
+        self._scroll_offset = 0
+        self.refresh()
 
     @property
     def is_started(self) -> bool:
@@ -1100,14 +1384,20 @@ class VirtualTerminal:
         """Remove all buffered lines and reset the line counter."""
         self._buffer.clear()
         self._line_count = 0
+        self._scroll_offset = 0
+        self._follow_tail = True
         if refresh:
             self.refresh()
 
     def render(self) -> Panel:
         """Build the fixed-height Rich panel for the current buffer."""
-        visible = list(self._buffer)[-self.config.height :]
+        all_lines = list(self._buffer)
+        visible = self._visible_window(all_lines)
         padding = self.config.height - len(visible)
-        first_line_number = self._line_count - len(visible) + 1
+        total = len(all_lines)
+        max_offset = max(0, total - self.config.height)
+        start_index = max(0, max_offset - self._scroll_offset)
+        first_line_number = start_index + 1
 
         body = Text(no_wrap=True, overflow="ellipsis")
         for index in range(self.config.height):
@@ -1129,10 +1419,17 @@ class VirtualTerminal:
         title.append(f"{ICONS.terminal} ", style=THEME.accent)
         title.append(self.config.title, style=THEME.primary)
 
+        if total <= self.config.height:
+            pos = f"{self._line_count} lines"
+        else:
+            end = min(start_index + len(visible), total)
+            follow = " • following" if self._follow_tail else " • scrolled"
+            pos = f"lines {start_index + 1}-{end} of {total}{follow}"
+
         return Panel(
             body,
             title=title,
-            subtitle=Text(f"{self._line_count} lines", style=THEME.muted),
+            subtitle=Text(pos, style=THEME.muted),
             border_style=self.config.border_style,
             box=box.ROUNDED,
             padding=(0, 1),
@@ -1173,6 +1470,9 @@ class VirtualTerminal:
         else:
             self._buffer.append(Text.from_ansi(line, style=style or THEME.text))
         self._line_count += 1
+        if not self._follow_tail:
+            # Keep the viewport pinned to the same content when new lines arrive.
+            self._scroll_offset += 1
 
     def __enter__(self) -> Self:
         self.start()
@@ -1694,3 +1994,37 @@ def menu_checkbox(
         instruction=instruction,
     )
     return [menu.value_for(label) for label in selected]
+
+
+def run_command_with_progress(
+    command: Sequence[str],
+    *,
+    title: str = "Command",
+    description: str | None = None,
+    height: int = 10,
+    max_lines: int = 200,
+    timeout: float | None = None,
+    cwd: Path | str | None = None,
+    env: Mapping[str, str] | None = None,
+    check: bool = False,
+    echo: bool = True,
+    console: Console | None = None,
+) -> int:
+    label = description or (f"Running {command[0]}" if command else "Running command")
+    with terminal_with_progress(
+        height=height, max_lines=max_lines, title=title, console=console
+    ) as (terminal, progress):
+        task_id = progress.add_task(label, total=1)
+        try:
+            returncode = terminal.run(
+                command,
+                cwd=cwd,
+                env=env,
+                timeout=timeout,
+                check=check,
+                echo=echo,
+            )
+        finally:
+            progress.advance(task_id)
+            progress.update(task_id, description=f"Finished {label.lower()}")
+        return returncode

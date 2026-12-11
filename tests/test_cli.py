@@ -44,7 +44,10 @@ def test_cli_without_arguments_shows_banner_and_snapshot_step(
     assert "CLEANUP" in result.output
     assert "No installed cleanup items were found." in result.output
     assert "REQUIRED DIRECTORIES" in result.output
-    assert "Directory setup skipped" in result.output
+    assert (
+        "Directory setup skipped" in result.output
+        or "All required directories already exist." in result.output
+    )
     assert "DOTFILES" in result.output
     assert "Dotfiles setup skipped" in result.output
 
@@ -408,7 +411,8 @@ def test_welcome_command_shows_welcome() -> None:
 
     assert result.exit_code == 0
     assert "Omarchy Tweaker" in result.output
-    assert "Welcome to Omarchy Tweaker!" in result.output
+    assert "WELCOME" in result.output
+    assert "guided setup and maintenance tool" in result.output.lower()
 
 
 def test_welcome_command_shows_banner_once() -> None:

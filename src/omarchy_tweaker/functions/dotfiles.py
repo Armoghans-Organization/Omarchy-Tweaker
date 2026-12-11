@@ -9,16 +9,15 @@ import subprocess  # nosec B404
 import tomllib
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime
 from enum import StrEnum
 from pathlib import Path
 from typing import Final
 
 from omarchy_tweaker.functions import ui
+from omarchy_tweaker.functions.filesystem import backup_path, ensure_symlink
 from omarchy_tweaker.functions.logger import get_session
 
 DOTFILES_DIRECTORY_ENV_VAR: Final = "OMARCHY_TWEAKER_DOTFILES_DIR"
-BACKUP_TIMESTAMP_FORMAT: Final = "%Y%m%d-%H%M%S"
 COMMAND_TIMEOUT_SECONDS: Final = 120
 _SECRET_KEY_MARKERS: Final[tuple[str, ...]] = (
     "key",
@@ -260,17 +259,6 @@ def load_dotfile_bundles(source: Path, home: Path) -> tuple[DotfileBundle, ...]:
     return tuple(load_dotfile_bundle(path, home) for path in discover_dotfile_bundles(source))
 
 
-def _backup_path(path: Path) -> Path:
-    timestamp = datetime.now().strftime(BACKUP_TIMESTAMP_FORMAT)
-    candidate = path.with_name(f"{path.name}.bak.{timestamp}")
-    counter = 1
-    while candidate.exists() or candidate.is_symlink():
-        candidate = path.with_name(f"{path.name}.bak.{timestamp}.{os.getpid()}.{counter}")
-        counter += 1
-    shutil.move(str(path), str(candidate))
-    return candidate
-
-
 def link_dotfile(source: Path, destination: Path) -> LinkOutcome:
     """Replace a destination with a symlink after backing up any existing entry.
 
@@ -285,22 +273,8 @@ def link_dotfile(source: Path, destination: Path) -> LinkOutcome:
         FileNotFoundError: If the bundled source does not exist.
         OSError: If the parent, backup, restoration, or symlink operation fails.
     """
-    if not source.exists():
-        raise FileNotFoundError(f"Bundled dotfile is missing: {source}")
-
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    target = source.resolve()
-    if destination.is_symlink() and destination.resolve() == target:
-        return LinkOutcome(changed=False, backup=None)
-
-    backup = _backup_path(destination) if destination.exists() or destination.is_symlink() else None
-    try:
-        destination.symlink_to(target)
-    except OSError:
-        if backup is not None:
-            shutil.move(str(backup), str(destination))
-        raise
-    return LinkOutcome(changed=True, backup=backup)
+    result = ensure_symlink(source, destination, backup=True)
+    return LinkOutcome(changed=result.changed, backup=result.backup)
 
 
 def create_from_template(template: Path, destination: Path, values: dict[str, str]) -> bool:
@@ -328,7 +302,7 @@ def create_from_template(template: Path, destination: Path, values: dict[str, st
         return False
 
     destination.parent.mkdir(parents=True, exist_ok=True)
-    backup = _backup_path(destination) if destination.exists() or destination.is_symlink() else None
+    backup = backup_path(destination) if destination.exists() or destination.is_symlink() else None
     try:
         destination.write_text(content, encoding="utf-8")
     except OSError:
@@ -656,11 +630,21 @@ def run_dotfiles_step(
     """
     _log_info("Dotfiles step started.")
 
-    ui.section(
-        "Dotfiles",
-        subtitle="Symlink bundled configuration and prepare signing keys.",
-        icon=ui.ICONS.folder,
+    ui.section("Dotfiles", icon=ui.ICONS.folder)
+    ui.subsection(
+        "What will happen",
+        subtitle="Link bundled configs, generate templates, and prepare SSH/GPG keys.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Shows each dotfile bundle before applying it (you confirm per bundle).",
+            "Creates safe symlinks to bundled configs and renders templates when needed.",
+            "Prepares SSH/GPG keys only for bundles that require signing setup.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     base = home if home is not None else Path.home()
     root = source if source is not None else get_dotfiles_source_directory()
@@ -687,10 +671,16 @@ def run_dotfiles_step(
     failed: list[str] = []
 
     for bundle in bundles:
-        ui.info(f"Dotfile bundle: {bundle.name}")
-        ui.bullet_list(str(destination) for _, destination in bundle.symlinks)
+        ui.rule(f"Bundle: {bundle.name}")
+        if bundle.symlinks:
+            ui.info("Links:")
+            ui.bullet_list(str(destination) for _, destination in bundle.symlinks)
+        if bundle.create:
+            ui.info("Generated files:")
+            ui.bullet_list(str(destination) for _, destination in bundle.create)
         if bundle.keys is not None:
-            ui.info("SSH and GPG keys will be created when missing.")
+            ui.note("SSH and GPG keys will be created when missing.")
+
         if not ui.confirm(
             f"Apply the {bundle.name} dotfiles?",
             default=False,
@@ -698,7 +688,6 @@ def run_dotfiles_step(
         ):
             skipped.append(bundle.name)
             _log_info("Dotfiles bundle skipped by the user: %s", bundle.name)
-            ui.info(f"Skipped {bundle.name} dotfiles.")
             continue
 
         try:

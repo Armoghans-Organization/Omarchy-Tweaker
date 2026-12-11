@@ -133,18 +133,10 @@ def ensure_symlink(source: Path, destination: Path) -> bool:
     Raises:
         OSError: If the destination cannot be prepared or linked.
     """
-    resolved_source = source.resolve()
-    if destination.is_symlink() and destination.resolve() == resolved_source:
-        return False
+    from omarchy_tweaker.functions.filesystem import ensure_symlink as _ensure_symlink
 
-    if destination.exists() or destination.is_symlink():
-        if destination.is_dir() and not destination.is_symlink():
-            shutil.rmtree(destination)
-        else:
-            destination.unlink()
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.symlink_to(resolved_source)
-    return True
+    result = _ensure_symlink(source, destination, backup=False, replace_directory=True)
+    return result.changed
 
 
 def _link_path(source: Path, destination: Path) -> str | None:
@@ -163,17 +155,16 @@ def _link_path(source: Path, destination: Path) -> str | None:
 
 
 def _run_ollama_pull(model: str) -> tuple[bool, str]:
-    """Pull one Ollama model."""
+    """Pull one Ollama model in the virtual terminal with progress."""
     ollama = shutil.which("ollama")
     if ollama is None:
         return False, "ollama was not found on PATH."
 
     try:
-        result = subprocess.run(  # nosec B603
+        returncode = ui.run_command_with_progress(
             [ollama, "pull", model],
-            check=False,
-            capture_output=True,
-            text=True,
+            title=f"Ollama pull: {model}",
+            description=f"Pulling {model}",
             timeout=OLLAMA_PULL_TIMEOUT_SECONDS,
         )
     except FileNotFoundError:
@@ -183,9 +174,8 @@ def _run_ollama_pull(model: str) -> tuple[bool, str]:
     except OSError as exc:
         return False, str(exc)
 
-    if result.returncode != 0:
-        details = (result.stderr or result.stdout).strip() or f"exit status {result.returncode}"
-        return False, details
+    if returncode != 0:
+        return False, f"exit status {returncode}"
     return True, ""
 
 
@@ -202,11 +192,29 @@ def run_ai_step(
     """Configure bundled AI assets and optionally install Ollama models."""
     _log_info("AI setup step started.")
 
-    ui.section(
-        "AI Setup",
-        subtitle="Configure AI tools, shared agent files, and optional local Ollama models.",
-        icon=ui.ICONS.gear,
+    ui.section("AI Tool Setup", icon=ui.ICONS.sparkles)
+    ui.subsection(
+        "What will happen",
+        subtitle="Configure AI tools, shared agent files, and optional local models.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Links selected AI tool configs and shared agent skills into your home directory.",
+            "Optionally pulls selected local Ollama models (downloads can take time).",
+            "Only selected items are changed; conflicting paths may be replaced by symlinks.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.subsection("Manual install commands (optional)", icon=ui.ICONS.terminal)
+    ui.bullet_list(
+        [
+            "npm install -g @superbased/observer",
+            "npx claude-mem install --ide opencode",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     source_dir = source if source is not None else get_ai_source_directory()
     base = home if home is not None else Path.home()
@@ -223,14 +231,6 @@ def run_ai_step(
         _log_info("AI setup skipped: no interactive terminal.")
         ui.warning("AI setup skipped: configuring AI tools requires an interactive terminal.")
         return AIResult.SKIPPED
-
-    ui.info("AI tool install commands (manual, when needed):")
-    ui.bullet_list(
-        [
-            "npm install -g @superbased/observer",
-            "npx claude-mem install --ide opencode",
-        ]
-    )
 
     failed: list[str] = []
     linked: list[str] = []

@@ -737,11 +737,21 @@ def run_plugins_step(
     if logger is not None:
         logger.info("Plugin installation step started.")
 
-    ui.section(
-        "Omarchy Plugins",
-        subtitle="Install selected Omarchy shell plugins.",
-        icon=ui.ICONS.gear,
+    ui.section("Omarchy Plugins", icon=ui.ICONS.gear)
+    ui.subsection(
+        "What will happen",
+        subtitle="Install selected plugins and apply the bundled shell config.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Shows the curated plugin catalog and installs only selected plugins.",
+            "Skips already-installed plugins; applies bar positions and patches.",
+            "Links the bundled shell.json after successful plugin setup.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     if not ui.is_interactive():
         if logger is not None:

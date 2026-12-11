@@ -82,11 +82,21 @@ def run_directory_step(*, home: Path | None = None) -> DirectoryResult:
     if logger is not None:
         logger.info("Directory step started.")
 
-    ui.section(
-        "Required Directories",
+    ui.section("Required Directories", icon=ui.ICONS.folder)
+    ui.subsection(
+        "What will happen",
         subtitle="Create the standard workspace folders used by this setup.",
-        icon=ui.ICONS.folder,
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Checks standard workspace folders under your home directory.",
+            "Asks before creating each missing directory (nothing is overwritten).",
+            "Skips paths that already exist or are unsafe non-directory paths.",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     base = home if home is not None else Path.home()
     targets = tuple((target, target.path_for(base)) for target in REQUIRED_DIRECTORIES)

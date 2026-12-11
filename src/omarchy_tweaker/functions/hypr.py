@@ -97,14 +97,10 @@ def link_hypr_file(source: Path, destination: Path) -> bool:
     Raises:
         OSError: If the existing target cannot be removed or the link fails.
     """
-    if destination.is_symlink() and destination.resolve() == source.resolve():
-        return False
+    from omarchy_tweaker.functions.filesystem import ensure_symlink
 
-    if destination.exists() or destination.is_symlink():
-        destination.unlink()
-
-    destination.symlink_to(source)
-    return True
+    result = ensure_symlink(source, destination, backup=False)
+    return result.changed
 
 
 def append_workspaces_require(hyprland_lua: Path) -> bool:
@@ -152,11 +148,21 @@ def run_hypr_step(
     if logger is not None:
         logger.info("Hyprland configuration step started.")
 
-    ui.section(
-        "Hyprland Configuration",
-        subtitle="Apply the bundled Hyprland configuration.",
-        icon=ui.ICONS.gear,
+    ui.section("Hyprland Configuration", icon=ui.ICONS.linux)
+    ui.subsection(
+        "What will happen",
+        subtitle="Link bundled Hyprland config files into your user config.",
+        icon=ui.ICONS.note,
     )
+    ui.bullet_list(
+        [
+            "Links bundled Hyprland Lua config files into ~/.config/hypr/.",
+            "Replaces existing matching files/symlinks only for bundled filenames.",
+            "Ensures hyprland.lua requires the workspaces module (added only if missing).",
+        ],
+        icon=ui.ICONS.pointer,
+    )
+    ui.spacer()
 
     source_directory = source if source is not None else get_hypr_source_directory()
     config_directory = get_hypr_config_directory(home)
