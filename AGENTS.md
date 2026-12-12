@@ -34,7 +34,7 @@
 - **Package:** `omarchy-tweaker`
 - **Python module:** `omarchy_tweaker`
 - **Description:** A Python-based command-line application for customizing, automating, maintaining, and bootstrapping personal Omarchy installations.
-- **Version:** `1.1.0`
+- **Version:** `2.0.0`
 - **Python requirement:** `3.13+`
 - **Package manager:** `uv`
 - **Build backend:** `uv_build`
