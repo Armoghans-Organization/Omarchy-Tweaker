@@ -92,12 +92,15 @@ groups:
 
 - Internal helpers and UI functions, such as `_gum_*`, `_ui_*`, `_has`, `_has_gum`,
   `_require_cmd`, `_path_exists`, `_safe_name`, `_human_bytes`, and `_is_tty`.
+
 - fzf picker functions, such as `fzf_file_dir_picker`, `fzf_git_branch`,
   `fzf_git_log_search`, `fzf_shell_variables`, and `fzf_zoxide_jump`.
+
 - Zle widgets, such as `atuin-ai-widget`, `command-pallet-widget`,
   `edit-command-widget`, `hastebin-history-widget`, `hastebin-widget`,
   `lazydocker-widget`, `lazygit-widget`, `ltx-widget`, `lzj-widget`, `server-widget`, and
   `superfile-widget`.
+
 - Hook and lifecycle functions, such as `load_node_version` and `run_onefetch_on_cd`.
 
 <details>
@@ -204,14 +207,3 @@ python3 -m py_compile ~/.local/bin/startup.py
 Python test suite are used instead.
 
 ---
-
-## Related pages
-
-- [Dotfiles](dotfiles.md)
-- [Commands](commands.md)
-- [Bundled Scripts](scripts.md)
-- [Tmux Dotfiles](tmux.md)
-- [Zellij Dotfiles](zellij.md)
-- [Starship Dotfiles](starship.md)
-- [Security](security.md)
-- [Troubleshooting](troubleshooting.md)

@@ -11,7 +11,7 @@ This page documents the VSCode configuration bundled with Omarchy Tweaker. The c
 editor settings and custom CSS/JS assets into the user VSCode profile, then leaves extension
 installation as an explicit, optional step.
 
-For an explanation of the dotfile catalog system itself, see **[Dotfiles](dotfiles.md)**.
+For an explanation of the dotfile catalog system itself, see **[Dotfiles](../features/dotfiles.md)**.
 
 !!! note "Catalog scope"
     The `Vscode` catalog only links the bundled VSCode files. It does not install VSCode,
@@ -29,13 +29,17 @@ The bundled setup configures VSCode for a Catppuccin Mocha-oriented desktop work
 - Hack Nerd Font / JetBrains Mono editor and terminal typography with ligatures.
 - Compact tabs, centered layout, smooth scrolling, bracket pair guides, sticky scroll, and
   minimap disabled for a cleaner editor.
+
 - Format-on-save defaults, ESLint/Prettier-friendly settings, and language-specific formatter
   mappings for common web, config, and scripting files.
+
 - Integrated terminal tuned for Zsh, Nerd Font icons, and quiet bell behavior.
 - File nesting, watcher/search excludes, Git autofetch/smart commit, and diff whitespace
   tolerance.
+
 - Custom CSS/JS imports for title bar, activity bar, command palette blur, and a status-bar
   clock.
+
 - Task shortcuts for common Git, Node, UV/Python, Hugo, and browser-open workflows.
 - OmniCopilot / Claude Code sidebar defaults pointing to the local OmniRoute endpoint.
 

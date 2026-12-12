@@ -167,11 +167,9 @@
 }
 
 .md-typeset .mermaid {
-    margin: 1.5rem 0 !important;
-    padding: 0 !important;
-    overflow-x: auto !important;
-    background: none !important;
-    border: 0 !important;
+    margin: 1.25rem auto !important;
+    padding: 0.75rem !important;
+    overflow: auto !important;
 }
 
 .md-typeset .mermaid svg {

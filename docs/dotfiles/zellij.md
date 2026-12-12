@@ -11,7 +11,7 @@ This page is the practical usage guide for the custom Zellij configuration bundl
 Omarchy Tweaker. It explains what the custom setup does, how to use its keybindings, how the
 layouts and plugins fit together, and how to inspect or change each part.
 
-For an explanation of the dotfile catalog system itself, see **[Dotfiles](dotfiles.md)**.
+For an explanation of the dotfile catalog system itself, see **[Dotfiles](../features/dotfiles.md)**.
 
 !!! note "Catalog scope"
     The `Zellij` catalog only links the bundled configuration, zextract configuration, and
@@ -508,20 +508,3 @@ destination paths inside the home directory.
 - zextract can copy, insert, open, and edit matched text; review results before acting on secrets.
 
 ---
-
-## Related pages
-
-- [Dotfiles](dotfiles.md)
-- [Bat Dotfiles](bat.md)
-- [Foot Dotfiles](foot.md)
-- [Git Dotfiles](git.md)
-- [Lazygit Dotfiles](lazygit.md)
-- [Tig Dotfiles](tig.md)
-- [Tmux Dotfiles](tmux.md)
-- [Zsh Dotfiles](zsh.md)
-- [Starship Dotfiles](starship.md)
-- [Superfile Dotfiles](superfile.md)
-- [Commands](commands.md)
-- [Development](development.md)
-- [Security](security.md)
-- [Troubleshooting](troubleshooting.md)

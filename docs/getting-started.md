@@ -1,5 +1,5 @@
 ---
-description: Requirements, installation, first run, and log locations for Omarchy Tweaker.
+description: Requirements, installation, first run, logs, and safe usage examples for Omarchy Tweaker.
 icon: material/rocket-launch
 subtitle: Install and first run
 mermaid: true
@@ -7,212 +7,263 @@ mermaid: true
 
 # Getting Started
 
-This page covers requirements, installation, the first run, and where to find logs. The
-**[Commands](commands.md)** page is the canonical reference for options, exit codes, and
-non-interactive behavior.
-
-Omarchy Tweaker is a terminal application for **Omarchy Linux** only. It is not a
-general-purpose Linux administration tool and is not tested on other distributions.
+This guide helps you install, run, and understand Omarchy Tweaker safely on **Omarchy Linux**.
 
 ---
 
-## Requirements
+## Before You Start
 
-| Requirement | Why it matters |
-|:--|:--|
-| **Omarchy Linux** | The application relies on Omarchy commands, paths, and conventions. |
-| **Python 3.13+** | The project targets Python 3.13 and uses modern typing syntax. |
-| **uv** | The supported way to install dependencies, run tasks, and build the project. |
-| **`omarchy` on `PATH`** | Snapshot and cleanup delegate work to Omarchy commands. |
-| **`pacman`** | Package installation uses Pacman directly; cleanup checks installed packages. |
-| **`yay`** | Package installation uses `yay` for the AUR group. |
-| **`git`** | Plugin installation clones repositories through `omarchy plugin add`. |
-| **`ssh-keygen`** | Dotfile setup creates SSH keys when configured. |
-| **`gpg`** | Dotfile setup creates GPG signing keys and exports the public key. |
-| **`bash` and `gum`** | Bundled plugin patch scripts use Bash and Gum; the global Git hook optionally uses Gum. |
-| **`sudo`** | Package installation/removal and shell config installation use elevated privileges. |
-| **Writable home directory** | Directory setup creates fixed workspace folders beneath `$HOME`. |
-| **Interactive terminal** | Snapshot confirmation, cleanup selection, package and plugin selection, and directory creation use TTY prompts. |
-| **Nerd Font** *(recommended)* | The UI uses Nerd Font glyphs for icons. |
+!!! danger "Supported platform"
+    Omarchy Tweaker is built for **Omarchy Linux only**. Do not run it on plain Arch, Ubuntu, Fedora, macOS, Windows, or other systems.
 
-!!! warning "Omarchy only"
-    Do not install or run Omarchy Tweaker on standard Arch Linux, Ubuntu, Debian, Fedora,
-    macOS, or Windows. Some Python code may run, but the application's system operations
-    are designed around Omarchy.
+### What you should have
 
-### Optional system tools
+| Requirement | Why it matters | How to check |
+|---|---|---|
+| Omarchy Linux | The app depends on Omarchy tools/paths/workflow (`omarchy`, Limine layout assumptions, theme paths) | You are running an Omarchy system |
+| Python 3.13+ | Project runtime target | `python --version` |
+| `uv` | Dependency management and running commands | `uv --version` |
+| Git | Clone/update repository | `git --version` |
+| `sudo` access | Some steps use privileged system commands (packages, shutdown patch, Caddy/system services) | `sudo -v` |
+| Optional: Docker + Compose | Needed for the containers step | `docker --version && docker compose version` |
+| Optional: `rclone` | Needed for cloud mount setup | `rclone version` |
+| Optional: `ollama` | Needed only if you choose to pull local models | `ollama --version` |
 
-- `lspci` — used by the welcome screen to identify a GPU. Missing `lspci` only produces an
-  `Unknown` GPU value.
-- `snapper` and Omarchy's snapshot configuration — required for `omarchy snapshot create`
-  to succeed.
+!!! tip "You do not need every optional tool on day one"
+    You can run the guided flow and skip steps you are not ready for. Re-run the specific command later.
 
 ---
 
-## Install
+## Installation
 
-The project is currently installed from a checkout. This is the recommended path while the
-application is in early development.
-
-| Method | Command | Use it when |
-|:--|:--|:--|
-| Checkout | `uv sync --all-groups` | You are developing or testing the repository. |
-| Global tool | `uv tool install .` | You want `omarchy-tweaker` outside the checkout. |
-| Editable tool | `uv tool install --editable .` | You want global commands while editing source. |
+### Option A: Run from source (recommended for this repo)
 
 ```bash
-git clone https://github.com/Armoghans-Organization/Omarchy-Tweaker.git
-cd Omarchy-Tweaker
-uv sync --all-groups
-uv run omarchy-tweaker --help
+# 1) Clone
+git clone https://github.com/Armoghans-Organization/Omarchy-Tweaker.git ~/.omarchy-tweaker
+cd ~/.omarchy-tweaker
+
+# 2) Install dependencies
+uv sync
+
+# 3) Run the CLI
+uv run omarchy-tweaker
 ```
 
-The console entry point is `omarchy-tweaker`, backed by
-`omarchy_tweaker_bootstrap:main`.
+### Option B: Run a single step while developing or customizing
+
+```bash
+uv run omarchy-tweaker welcome
+uv run omarchy-tweaker dotfiles
+uv run omarchy-tweaker packages
+uv run omarchy-tweaker containers
+```
+
+### Option C: Install editable/local package mode (advanced)
+
+```bash
+uv tool install --editable .
+omarchy-tweaker
+```
+
+Use this only if you prefer a tool install over `uv run` from the repo.
 
 ---
 
-### Setup at a glance
+## First Run: What to Expect
+
+When you run `omarchy-tweaker` with no arguments, it starts the default guided flow.
 
 ```mermaid
-timeline
-    title Setup path
-    Clone : git clone
-    Sync : uv sync --all-groups
-    Verify : uv run omarchy-tweaker --help
-    Run : uv run omarchy-tweaker
-    Organize : Confirm workspace directories
+sequenceDiagram
+    autonumber
+    participant U as You
+    participant CLI as Omarchy Tweaker
+    participant OS as Omarchy/System
+    U->>CLI: omarchy-tweaker
+    CLI->>U: Show banner + setup plan
+    loop For each step
+        CLI->>U: Explain step + ask confirmation
+        alt Confirmed
+            CLI->>OS: Run command / link config / install package
+            OS-->>CLI: Result
+            CLI->>U: Success / warning / error
+        else Skipped
+            CLI->>U: Step skipped
+        end
+    end
+    CLI->>U: Guided setup complete
 ```
 
-## First run
+### The default order (important)
 
-Run the application without arguments:
+1. **Snapshot** – create a restore point first
+2. **Directories** – create standard workspace folders
+3. **Cleanup** – remove selected preinstalled apps/packages
+4. **Plugins** – install selected Omarchy shell plugins
+5. **Scripts** – link bundled helper scripts into `~/.local/bin`
+6. **Hyprland** – link bundled Hypr config
+7. **Packages** – install selected Pacman/AUR packages
+8. **Dotfiles** – link configs, render templates, prepare SSH/GPG keys
+9. **Rclone** – configure cloud remotes/mounts
+10. **Containers** – set up Docker Compose apps + Caddy
+11. **AI** – link AI configs and optionally pull Ollama models
+12. **Shutdown Patch** – optional Intel IOMMU workaround
+
+---
+
+## Safe Usage Examples
+
+### Example 1: Full guided setup (fresh machine)
 
 ```bash
 uv run omarchy-tweaker
 ```
 
+**Good for:** first-time setup, or when you want the full opinionated bootstrap.
+
+### Example 2: Only apply dotfiles
+
+```bash
+uv run omarchy-tweaker dotfiles
+```
+
+**What happens:**
+
+* you pick which dotfile catalogs to apply
+* existing destination files may be backed up before replacement
+* symlinks are created at the destination (never at the source)
+* templates (like Git user config / Zsh secrets) are rendered from prompts
+
+### Example 3: Install only packages
+
+```bash
+uv run omarchy-tweaker packages
+```
+
+**What happens:**
+
+* you see fixed package groups (Pacman/AUR)
+* you select what you want
+* install commands run with visible progress/terminal output
+
+### Example 4: Set up only local containers and Caddy routes
+
+```bash
+uv run omarchy-tweaker containers
+```
+
+**What happens:**
+
+* you select container apps (Open WebUI, Dockhand, OmniRoute, etc.)
+* `.env` files can be created from `.env.example`
+* Caddy is configured/reloaded and local domains like `http://openwebui.localhost` become available
+
+### Example 5: Re-run safely after changes
+
+Most steps are designed to be safe to re-run:
+
+* existing correct symlinks are left alone
+* missing directories are created
+* already-installed items may be skipped
+* confirmations are asked before risky actions
+
+---
+
+## How Confirmations Work
+
 ```mermaid
-flowchart LR
-    A[Launch] --> B{Arguments?}
-    B -- No --> C[Banner]
-    C --> D{Interactive?}
-    D -- Yes --> E[Offer snapshot]
-    D -- No --> F[Skip snapshot]
-    E --> G[Offer cleanup]
-    F --> G
-    G --> H{Interactive?}
-    H -- Yes --> I[Select and remove]
-    H -- No --> J[Skip cleanup]
-    I --> K[Offer directories]
-    J --> K
-    K --> L{Interactive?}
-    L -- Yes --> M[Confirm each directory]
-    L -- No --> N[Skip directories]
-    B -- Yes --> O[Typer command]
+flowchart TD
+    A[Step starts] --> B[Panel explains what will happen]
+    B --> C{Ask for confirmation}
+    C -- No --> D[Skip step / skip item]
+    C -- Yes --> E[Show plan / selection]
+    E --> F[Execute]
+    F --> G{OK?}
+    G -- Yes --> H[Success message]
+    G -- No --> I[Error message + safe stop for that action]
 ```
 
-The default sequence is:
-
-1. **Banner** — clears the screen and shows the application banner.
-2. **Snapshot** — asks whether to create a system snapshot with
-   `omarchy snapshot create`.
-3. **Cleanup** — discovers installed Omarchy cleanup targets and asks what to remove.
-4. **Directories / Dotfiles / Packages / Rclone / Containers / Plugins / Hypr / Scripts** — each step asks before making changes (see [Commands](commands.md)).
-4. **Directories** — asks whether to create each missing workspace folder.
-5. **Dotfiles** — links bundled dotfiles, prepares SSH and GPG keys, and renders Git identity.
-6. **Packages** — offers the fixed Pacman and AUR package groups.
-7. **Containers** — offers the fixed Docker Compose catalog and prepares selected projects.
-8. **Plugins** — offers the fixed Omarchy shell plugin catalog and installs the bundled
-   shell configuration after successful installation.
-9. **Hyprland** — links the bundled Lua configuration and loads the workspaces module.
-10. **Bundled Scripts** — makes the bundled helper scripts executable and links them into
-   `~/.local/bin/`.
-
-Every step can be skipped. If the terminal is not interactive, interactive steps skip
-safely instead of guessing. See **[Commands](commands.md)** for per-command rules.
-
-Dotfile, package, container, plugin, Hyprland, and script setup also run in the default
-sequence. Run `omarchy-tweaker dotfiles`, `omarchy-tweaker packages`,
-`omarchy-tweaker containers`, `omarchy-tweaker plugins`, `omarchy-tweaker hypr`, or
-`omarchy-tweaker scripts` directly when you want one feature without the earlier steps.
-
-Manual browser/wallpaper helpers and importable configs live under `miscellaneous/` and
-are documented in **[Miscellaneous Assets](miscellaneous.md)**; they are not run by the CLI.
-
-### Explore commands
-
-```bash
-uv run omarchy-tweaker --help
-uv run omarchy-tweaker welcome
-uv run omarchy-tweaker snapshot --help
-uv run omarchy-tweaker cleanup --help
-uv run omarchy-tweaker directories --help
-uv run omarchy-tweaker dotfiles --help
-uv run omarchy-tweaker packages --help
-uv run omarchy-tweaker containers --help
-uv run omarchy-tweaker plugins --help
-uv run omarchy-tweaker hypr --help
-uv run omarchy-tweaker scripts --help
-```
-
-The `welcome` command shows the banner plus a system overview containing OS, kernel,
-desktop, CPU, GPU, memory, disk, uptime, and hostname details.
-
-!!! note "Before removing or replacing anything"
-    Cleanup is permanent, and the Hyprland and Bundled Scripts steps replace matching files
-    with symlinks without creating backups. Dotfile setup backs up existing files before
-    replacement. Review **[Cleanup](cleanup.md)**, **[Dotfiles](dotfiles.md)**,
-    **[Hyprland](hypr.md)**, **[Bundled Scripts](scripts.md)**, and the
-    **[Security Policy](security.md)** before confirming.
+!!! tip "You are always in control"
+    If you are unsure, choose **No**. Skipping is safe.
 
 ---
 
-## Logs
+## Command Cheat Sheet
 
-Each invocation writes a structured log file. The default location is:
-
-```text
-$XDG_STATE_HOME/omarchy_tweaker/logs/omarchy_tweaker_<timestamp>.log
-```
-
-If `XDG_STATE_HOME` is unset, the fallback is:
-
-```text
-~/.local/state/omarchy_tweaker/logs/omarchy_tweaker_<timestamp>.log
-```
-
-Override the directory when needed:
-
-```bash
-OMARCHY_TWEAKER_LOG_DIR=/tmp/omarchy-tweaker-logs uv run omarchy-tweaker welcome
-```
-
-Each log contains application metadata, system details, timestamped records, and a
-shutdown report. Logs are written to a file, not the terminal, so normal output stays
-clean. See **[Architecture](architecture.md)** for logging internals.
+| Goal | Command |
+|---|---|
+| Run full guided setup | `uv run omarchy-tweaker` |
+| Show welcome/system screen | `uv run omarchy-tweaker welcome` |
+| Create snapshot | `uv run omarchy-tweaker snapshot` |
+| Create directories | `uv run omarchy-tweaker directories` |
+| Cleanup preinstalled items | `uv run omarchy-tweaker cleanup` |
+| Install shell plugins | `uv run omarchy-tweaker plugins` |
+| Link bundled scripts | `uv run omarchy-tweaker scripts` |
+| Link Hyprland config | `uv run omarchy-tweaker hypr` |
+| Install packages | `uv run omarchy-tweaker packages` |
+| Apply dotfiles | `uv run omarchy-tweaker dotfiles` |
+| Configure rclone | `uv run omarchy-tweaker rclone` |
+| Set up containers | `uv run omarchy-tweaker containers` |
+| Apply AI configs/models | `uv run omarchy-tweaker ai` |
+| Apply shutdown workaround | `uv run omarchy-tweaker shutdown` |
 
 ---
 
-## Next steps
+## Logs and Runtime Files
 
-- [Commands](commands.md) — full CLI reference.
-- [Cleanup](cleanup.md) — discovery and removal details.
-- [Directories](directories.md) — workspace folder targets and safety rules.
-- [Dotfiles](dotfiles.md) — catalog format, keys, and backups.
-- [Bat Dotfiles](bat.md) — syntax highlighting, pager behavior, and customization.
-- [Foot Dotfiles](foot.md) — terminal theme colors, fonts, keybindings, URL mode, and bells.
-- [Git Dotfiles](git.md) — Git usage examples, GitHub setup, and cheat sheets.
-- [Lazygit Dotfiles](lazygit.md) — TUI config, keybindings, and custom commands.
-- [Tig Dotfiles](tig.md) — text-mode Git interface, Delta/Meld actions, and keybindings.
-- [Tmux Dotfiles](tmux.md) — multiplexer config, mode keybindings, helper scripts, and TPM plugins.
-- [Starship Dotfiles](starship.md) — prompt usage, module cheat sheets, and customization.
-- [Superfile Dotfiles](superfile.md) — file manager config, hotkeys, theme, and integrations.
-- [Zellij Dotfiles](zellij.md) — multiplexer config, keybindings, layouts, plugins, and zextract.
-- [Zsh Dotfiles](zsh.md) — shell layout, secrets, aliases, function audit, and helper scripts.
-- [Packages](packages.md) — package catalog and installation workflow.
-- [Plugins](plugins.md) — shell plugin catalog, placement, and patch workflow.
-- [Hyprland](hypr.md) — bundled Lua files, symlinks, and workspaces loading.
-- [Bundled Scripts](scripts.md) — script catalog, permissions, and PATH links.
-- [Architecture](architecture.md) — how the application works internally.
-- [Troubleshooting](troubleshooting.md) — common problems and fixes.
+Omarchy Tweaker writes a session log for troubleshooting.
+
+| Item | Default location / behavior |
+|---|---|
+| Log directory | `$XDG_STATE_HOME/omarchy_tweaker/logs/` (or `~/.local/state/omarchy_tweaker/logs/` if `XDG_STATE_HOME` is unset) |
+| Log file pattern | `omarchy_tweaker_<timestamp>.log` |
+| Override log dir | Set `OMARCHY_TWEAKER_LOG_DIR=/path/to/logs` |
+| Theme colors source | `~/.config/omarchy/current/theme/colors.toml` (fallback palette if unavailable) |
+
+Example:
+
+```bash
+ls ~/.local/state/omarchy_tweaker/logs/
+tail -n 100 ~/.local/state/omarchy_tweaker/logs/omarchy_tweaker_*.log
+```
+
+---
+
+## Common First-Run Issues
+
+| Problem | Likely cause | What to do |
+|---|---|---|
+| `uv: command not found` | uv is not installed | Install uv, then rerun |
+| `omarchy ...` command fails | Not on Omarchy / command missing | Verify you are on Omarchy and the command exists |
+| Package install fails | Network/mirror/package issue or sudo/auth issue | Check terminal output, retry after fixing system package state |
+| Docker step fails | Docker not installed/running | Install/start Docker, then rerun `containers` |
+| Caddy routes not reachable | Caddy service/config issue | Re-run `containers` and inspect `systemctl status caddy` |
+| Rclone step fails | rclone not installed or auth cancelled | Install rclone and complete remote auth |
+| A dotfile destination is unexpected | Existing custom setup | Use backups and review the specific catalog config |
+
+For detailed fixes, see **Project > Troubleshooting**.
+
+---
+
+## Recommended First-Time Approach
+
+```mermaid
+journey
+    title Recommended first run
+    section Prepare
+      Read Getting Started: 5: You
+      Back up personal configs: 4: You
+    section Run
+      Start omarchy-tweaker: 5: You
+      Accept snapshot step: 5: You
+      Review each prompt carefully: 4: You
+    section Finish
+      Reboot/login if needed: 3: You
+      Re-run specific steps for tweaks: 5: You
+```
+
+- Start with the full guided run.
+- Accept the **snapshot** step.
+- For dotfiles/packages, read prompts carefully and select only what you want.
+- Re-run individual commands later for adjustments.

@@ -20,7 +20,6 @@ mermaid: true
 [View on GitHub](https://github.com/Armoghans-Organization/Omarchy-Tweaker){ .md-button }
 
 </div>
-
 ---
 
 <div align="center" markdown="1">
@@ -47,268 +46,233 @@ mermaid: true
 
 ## What is Omarchy Tweaker?
 
-Omarchy Tweaker is a Python command-line application that brings useful Omarchy tweaks, configuration workflows, maintenance tasks, and automation into one consistent interface.
+**Omarchy Tweaker** is a Python-based terminal application that brings a personal Omarchy workflow into one guided, modular tool.
 
-The project is currently in **early implementation**. The implemented surface is deliberately small and safe: it helps you inspect your system, create a restore point, install selected packages and Omarchy shell plugins, remove selected preinstalled Omarchy applications, create workspace folders, apply bundled dotfiles and signing keys, configure bundled AI tool configs/skills, and link bundled helper scripts into your PATH.
+Instead of manually running many commands, copying configs by hand, and forgetting setup steps on a fresh machine, you can run one interactive CLI that walks through the process with confirmations, themed output, logs, and safe defaults.
 
-<div class="grid cards" markdown>
-
--   :material-console: **Terminal-first**
-
-    ---
-
-    A focused Rich and InquirerPy interface designed for an interactive terminal, with clear prompts and visible command output.
-
--   :material-shield-check-outline: **Safety-oriented**
-
-    ---
-
-    Destructive actions require explicit selection and confirmation. Non-interactive runs skip steps instead of guessing.
-
--   :material-package-variant-closed: **Omarchy-aware**
-
-    ---
-
-    Installs selected Pacman and AUR packages and Omarchy shell plugins. It also discovers installed Omarchy packages, web apps, TUIs, and Mise wrappers using Omarchy's own conventions.
-
--   :material-file-document-multiple-outline: **Observable**
-
-    ---
-
-    Every session writes a structured log with application metadata, system details, and a shutdown report.
-
-</div>
-
-## What works today
-
-| Area | Status | What it does |
-|:--|:--:|:--|
-| Default startup sequence | Implemented | Shows the banner, offers snapshot, cleanup, directory setup, dotfile setup, package installation, container setup, plugin installation, Hyprland configuration, and bundled script linking. |
-| `welcome` command | Implemented | Displays the welcome screen and a system overview. |
-| `snapshot` command | Implemented | Runs `omarchy snapshot create` with confirmation and live output. |
-| `cleanup` command | Implemented | Removes only selected installed packages, web apps, TUIs, and Mise wrappers. |
-| `directories` command | Implemented | Creates the standard workspace directories after per-path confirmation. |
-| `dotfiles` command | Implemented | Links bundled Bat, Foot, Git, Lazygit, Tig, Tmux, Starship, Superfile, Zellij, and Zsh dotfiles, renders Git identity and Zsh secrets, and prepares SSH and GPG keys. |
-| `packages` command | Implemented | Installs selected Pacman and AUR packages from a fixed catalog. |
-| `containers` command | Implemented | Prepares selected Docker Compose containers with Caddy routes and starts them. |
-| `plugins` command | Implemented | Installs selected Omarchy shell plugins from a fixed catalog, applies optional patches, and installs the bundled shell configuration. |
-| `hypr` command | Implemented | Links the bundled Hyprland Lua configuration and loads the workspaces module. |
-| `scripts` command | Implemented | Makes bundled helper scripts executable and links them into `~/.local/bin/`. |
-| `ai` command | Implemented | Links bundled AI tool configs and shared skills; can pull selected local Ollama models. |
-| `rclone` command | Implemented | Configures cloud remotes and optional systemd user mounts. |
-| `shutdown` command | Implemented | Optional Intel IOMMU Limine workaround for affected laptops. |
-| Session logging | Implemented | Writes structured logs to the XDG state directory. |
-| Rich error handling | Implemented | Renders uncaught exceptions, thread errors, and syntax errors cleanly. |
-| Reusable UI toolkit | Implemented | Provides banners, panels, tables, prompts, progress, and virtual terminals. |
-| Theme and desktop automation | Not implemented | Planned for a future iteration. |
-
-### Current surface
-
-```mermaid
-pie showData
-    title Implemented surface
-    "Implemented" : 17
-    "Planned" : 1
-```
-
-!!! warning "Do not assume planned features exist"
-    The table above is the source of truth for the current documentation. If a workflow is not listed as implemented, treat it as unavailable.
-
-## Default workflow
-
-```mermaid
-timeline
-    title One invocation, ten steps
-    Launch : Show the banner
-    Protect : Offer a snapshot
-    Clean : Select and remove
-    Organize : Create workspace folders
-    Configure : Apply dotfiles and prepare keys
-    Install : Offer packages
-    Serve : Prepare containers
-    Extend : Install plugins
-    Tune : Apply Hyprland configuration
-    Link : Link bundled scripts
-```
-
-Each step can be skipped. See **[Getting Started](getting-started.md)** for the full first-run flow.
-
-## Safety first
-
-!!! warning "System-changing workflow"
-    Snapshot, cleanup, directory setup, dotfile setup, package installation, container setup, plugin installation, Hyprland configuration, and script linking act on the host. Read **[Cleanup](cleanup.md)**, **[Directories](directories.md)**, **[Dotfiles](dotfiles.md)**, **[Packages](packages.md)**, **[Containers](containers.md)**, **[Plugins](plugins.md)**, **[Hyprland](hypr.md)**, **[Bundled Scripts](scripts.md)**, and the **[Security Policy](security.md)** before making changes.
-
-    The default sequence offers a snapshot before cleanup, then offers workspace directory setup, dotfile setup, package installation, container setup, plugin installation, Hyprland configuration, and bundled script linking. Running `omarchy-tweaker cleanup`, `omarchy-tweaker dotfiles`, `omarchy-tweaker packages`, `omarchy-tweaker plugins`, `omarchy-tweaker hypr`, or `omarchy-tweaker scripts` directly does **not** create a snapshot automatically.
-
-## Documentation map
-
-<div class="grid cards" markdown>
-
--   :material-rocket-launch-outline: **Getting Started**
-
-    ---
-
-    Requirements, installation, first run, and logs.
-
-    [Open Getting Started](getting-started.md)
-
--   :material-console-line: **Commands**
-
-    ---
-
-    Command reference, options, exit codes, and examples.
-
-    [Open Commands](commands.md)
-
--   :material-delete-sweep-outline: **Cleanup**
-
-    ---
-
-    What cleanup discovers, how removal works, and how to stay safe.
-
-    [Open Cleanup](cleanup.md)
-
--   :material-folder-multiple-outline: **Directories**
-
-    ---
-
-    Create the standard workspace folders safely, one path at a time.
-
-    [Open Directories](directories.md)
-
--   :material-folder-key: **Dotfiles**
-
-    ---
-
-    Link bundled Bat, Foot, Git, Lazygit, Tig, Tmux, Starship, Superfile, Zellij, and Zsh dotfiles, prepare SSH and GPG keys, and render Git identity and Zsh secrets.
-
-    [Open Dotfiles](dotfiles.md) · [Bat Guide](bat.md) · [Foot Guide](foot.md) · [Git Guide](git.md) · [Lazygit Guide](lazygit.md) · [Tig Guide](tig.md) · [Tmux Guide](tmux.md) · [Starship Guide](starship.md) · [Superfile Guide](superfile.md) · [Zellij Guide](zellij.md) · [Zsh Guide](zsh.md)
-
--   :material-package-variant-closed: **Packages**
-
-    ---
-
-    Install selected Pacman and AUR packages from a fixed catalog.
-
-    [Open Packages](packages.md)
-
--   :material-puzzle: **Plugins**
-
-    ---
-
-    Install selected Omarchy shell plugins, apply optional patches, and install the bundled
-    shell configuration.
-
-    [Open Plugins](plugins.md)
-
--   :material-laptop: **Hyprland**
-
-    ---
-
-    Link the bundled Hyprland Lua configuration and load the workspaces module.
-
-    [Open Hyprland](hypr.md)
-
--   :material-link-variant: **Bundled Scripts**
-
-    ---
-
-    Make helper scripts executable and link them into `~/.local/bin/`.
-
-    [Open Bundled Scripts](scripts.md)
-
--   :material-folder-open-outline: **Miscellaneous Assets**
-
-    ---
-
-    Manual browser imports, bookmarks, wallpaper bootstrap, and extension policy scripts.
-
-    [Open Miscellaneous Assets](miscellaneous.md)
-
--   :material-sitemap-outline: **Architecture**
-
-    ---
-
-    Runtime flow, module responsibilities, logging, and extension points.
-
-    [Open Architecture](architecture.md)
-
--   :material-tools: **Development**
-
-    ---
-
-    Local setup, tooling, tests, Git hooks, and release workflow.
-
-    [Open Development](development.md)
-
--   :material-source-pull: **Contributing**
-
-    ---
-
-    Workflow, standards, and review expectations for changes.
-
-    [Open Contributing](contributing.md)
-
--   :material-shield-lock-outline: **Security**
-
-    ---
-
-    Safety model, supported versions, and private vulnerability reporting.
-
-    [Open Security](security.md)
-
--   :material-help-circle-outline: **Troubleshooting**
-
-    ---
-
-    Common issues with terminals, Omarchy commands, snapshots, and cleanup.
-
-    [Open Troubleshooting](troubleshooting.md)
-
-</div>
-
-### Docs at a glance
-
-```mermaid
-mindmap
-  root((Omarchy Tweaker))
-    Getting Started
-      Requirements
-      Install
-      First run
-    Usage
-      Commands
-      Packages
-      Containers
-      Plugins
-      Hyprland
-      Bundled Scripts
-      Miscellaneous Assets
-      Cleanup
-      Directories
-    Project
-      Architecture
-      Development
-      Contributing
-      Security
-    Troubleshooting
-    Changelog
-    Release Notes
-```
-
-## Project resources
-
-[GitHub Repository](https://github.com/Armoghans-Organization/Omarchy-Tweaker) · [Changelog](changelog.md) · [Release Notes](release-notes.md)
+!!! tip "Built for real personal setups"
+    This project is designed specifically for **Omarchy Linux** (Arch-based). It is intentionally opinionated and optimized for a personal Omarchy workflow.
 
 ---
 
-<div align="center" markdown="1">
+## At a Glance
 
-**Built for a personal Omarchy setup.**
+| Area | What you get |
+|---|---|
+| **Guided setup** | A 12-step default flow in a sensible order (snapshot first, hardware workaround last) |
+| **Safety first** | Confirm-before-change prompts, backups for replaced files, destination-safe symlinks, no shell-string command execution |
+| **Dotfiles management** | 11 bundled catalogs, symlinks, rendered templates, and SSH/GPG key preparation |
+| **System bootstrap** | Packages, directories, cleanup, plugins, scripts, Hyprland config |
+| **Services & integrations** | Docker Compose containers, Caddy local reverse-proxy routes, rclone remotes/mounts, AI config linking |
+| **Beautiful terminal UX** | Rich panels/tables/trees/progress + InquirerPy prompts, themed from your current Omarchy colors |
+| **Developer-friendly** | Typed Python code, tests, Ruff/Mypy, Zensical docs, uv + Poe workflows |
 
-<sub>Omarchy Tweaker · Customization, automation, and maintenance</sub>
+---
 
-[![GitHub](https://img.shields.io/badge/GITHUB-REPOSITORY-181717?style=for-the-badge&logo=github)](https://github.com/Armoghans-Organization/Omarchy-Tweaker)
-[![Documentation](https://img.shields.io/badge/READ-DOCUMENTATION-2563eb?style=for-the-badge&logo=readthedocs&logoColor=white)](index.md)
+## The Default Guided Flow
 
-</div>
+When you run `omarchy-tweaker` with no arguments, it shows a plan and then runs the guided sequence. You can skip any step.
+
+```mermaid
+flowchart TD
+    A[Start omarchy-tweaker] --> B[1. Show Banner]
+    B --> C[2. Snapshot]
+    C --> D[3. Directories]
+    D --> E[4. Cleanup]
+    E --> F[5. Plugins]
+    F --> G[6. Scripts]
+    G --> H[7. Hyprland]
+    H --> I[8. Packages]
+    I --> J[9. Dotfiles]
+    J --> K[10. Rclone]
+    K --> L[11. Containers]
+    L --> M[12. AI Tools]
+    M --> N[13. Shutdown Patch]
+    N --> O[Done]
+
+    style C fill:#fef3c7,stroke:#d97706
+    style E fill:#fee2e2,stroke:#dc2626
+    style N fill:#fee2e2,stroke:#dc2626
+    style O fill:#dcfce7,stroke:#16a34a
+```
+
+> **Why this order?** It starts with a restore point, prepares folders, cleans old items, applies core desktop/config pieces, installs packages, then handles cloud/containers/AI, and ends with an optional hardware-specific shutdown workaround.
+
+---
+
+## What the Project Covers
+
+```mermaid
+mindmap
+  root[Omarchy Tweaker]
+    Bootstrap
+      Snapshot
+      Directories
+      Cleanup
+      Packages
+    Desktop
+      Hyprland configs
+      Omarchy plugins
+      Bundled scripts
+    Dotfiles
+      Bat Foot Git
+      Lazygit Tig Tmux
+      Starship Superfile
+      VSCode Zellij Zsh
+      SSH/GPG prep
+    Services
+      Docker containers
+      Caddy routes
+      Rclone mounts
+    Extras
+      AI tool configs
+      Ollama model pulls
+      Shutdown workaround
+      Misc browser assets
+```
+
+---
+
+## Feature Coverage (Project Snapshot)
+
+```mermaid
+pie showData
+    title Bundled Customization Areas
+    "Dotfile Catalogs" : 11
+    "Container Apps" : 5
+    "Bundled Scripts" : 5
+    "Hyprland Lua Files" : 4
+    "Top-level CLI Steps" : 12
+```
+
+```mermaid
+xychart-beta
+    title "Bundled Assets by Type"
+    x-axis ["Dotfiles", "Containers", "Scripts", "Hypr files", "CLI steps"]
+    y-axis "Count" 0 --> 14
+    bar [11, 5, 5, 4, 12]
+```
+
+---
+
+## Containers, Caddy, and Local Custom Domains
+
+The `containers` step can prepare selected Docker Compose apps and configure local Caddy routes (`*.localhost`).
+
+| Container | Local domain | Upstream |
+|---|---|---|
+| Open WebUI | `http://openwebui.localhost` | `127.0.0.1:8080` |
+| Atuin AI Server | `http://atuin.localhost` | `127.0.0.1:8888` |
+| Dockhand | `http://dockhand.localhost` | `127.0.0.1:3003` |
+| OmniRoute | `http://omniroute.localhost` | `127.0.0.1:20128` |
+| SnapOtter | `http://snapotter.localhost` | `127.0.0.1:8010` |
+
+The host-level Caddy config also includes local routes such as `omarchy.localhost`, `hugo.localhost`, `ollama.localhost`, `obsidian.localhost`, and `pihole.localhost`. See the [Containers guide](features/containers.md) for full Caddy behavior, managed imports, and per-container details.
+
+---
+
+## Quick Start
+
+### 1. Install / run with uv
+
+```bash
+# From the repository
+uv sync
+uv run omarchy-tweaker
+```
+
+### 2. Run the full guided setup
+
+```bash
+uv run omarchy-tweaker
+```
+
+### 3. Or run one specific command
+
+```bash
+uv run omarchy-tweaker dotfiles
+uv run omarchy-tweaker packages
+uv run omarchy-tweaker containers
+```
+
+!!! note "No destructive shortcuts"
+    The CLI is interactive by design. Steps that can change your system ask for confirmation before taking action.
+
+---
+
+## Example: What a Safe Step Looks Like
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│ 󰒓 SYSTEM SNAPSHOT                                           │
+│ 󰎚 Step 1/12                                                 │
+│ 󰋼 Create an Omarchy restore point before making changes.     │
+└──────────────────────────────────────────────────────────────┘
+
+? Create a system snapshot now? (Recommended before making changes) (Y/n)
+```
+
+What happens next (only if you confirm):
+
+- The app runs `omarchy snapshot create` through a visible terminal panel.
+- Progress/output is shown in the UI.
+- If the command is unavailable or fails, you get a clear error and the next step can still be handled safely.
+
+---
+
+## Safety Model
+
+```mermaid
+flowchart LR
+    U[User chooses action] --> C{Confirmed?}
+    C -- No --> S[Skip safely]
+    C -- Yes --> V[Validate inputs/paths]
+    V --> B[Backup when replacing files]
+    B --> E[Execute command / write change]
+    E --> R{Success?}
+    R -- Yes --> OK[Report success]
+    R -- No --> RB[Restore/report error]
+```
+
+| Safety control | How it helps |
+|---|---|
+| **Confirmation prompts** | You stay in control of every meaningful change |
+| **Backups** | Existing files can be backed up before replacement |
+| **Symlink checks** | Correct links are left alone; wrong links can be renewed safely |
+| **No `shell=True`** | Commands are executed with argument lists (safer than shell strings) |
+| **Idempotent behavior** | Re-running steps is designed to be practical and predictable |
+| **Visible command output** | Long-running commands run in the UI with progress/terminal output |
+| **Session logs** | Actions and command results are written to local log files for troubleshooting |
+
+---
+
+## UI/UX Highlights
+
+Omarchy Tweaker’s CLI is built with **Rich + Typer + InquirerPy** and is styled to match your current Omarchy theme.
+
+- **Theme-aware colors**: reads `~/.config/omarchy/current/theme/colors.toml` (with safe fallbacks).
+- **Readable layout**: sections, subtitles, spacing, panels, tables, trees.
+- **Nerd Font icons**: quick visual scanning for actions/status.
+- **Live command feedback**: progress bars and virtual terminal output for command execution.
+- **Predictable prompts**: consistent confirm/select/password flows.
+
+---
+
+## Documentation Map
+
+| Section | Best for |
+|---|---|
+| **Getting Started** | Installation, prerequisites, first run, examples |
+| **Reference** | Command list and CLI behavior |
+| **Features** | Detailed guides for each step/module |
+| **Dotfiles Catalog** | App-by-app dotfile details (Git, Zsh, Tmux, etc.) |
+| **Project** | Architecture, development, security, troubleshooting, release notes |
+
+---
+
+## Platform Support
+
+!!! warning "Omarchy Linux only"
+    This project is **only supported on Omarchy Linux**. It is not supported on plain Arch, Ubuntu, Fedora, macOS, Windows, or other distros.
+
+---

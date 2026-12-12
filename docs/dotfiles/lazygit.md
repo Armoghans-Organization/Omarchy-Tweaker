@@ -11,7 +11,7 @@ This page is the practical usage guide for the custom lazygit configuration bund
 Omarchy Tweaker. It explains what the custom setup does, how to use it day to day, and how
 to inspect or change each part.
 
-For an explanation of the dotfile catalog system itself, see **[Dotfiles](dotfiles.md)**.
+For an explanation of the dotfile catalog system itself, see **[Dotfiles](../features/dotfiles.md)**.
 
 !!! note "Catalog scope"
     The lazygit catalog only links the bundled configuration to
@@ -165,6 +165,7 @@ The side panels are arranged in this order:
 
 ```yaml
 sidePanels:
+
   - [status]
   - [files, worktrees, submodules]
   - [branches, remotes, tags]
@@ -388,19 +389,3 @@ belong under `customCommands:` and should use a specific context such as `files`
 - Review the generated command and staged changes before confirming commits.
 
 ---
-
-## Related pages
-
-- [Dotfiles](dotfiles.md)
-- [Bat Dotfiles](bat.md)
-- [Foot Dotfiles](foot.md)
-- [Git Dotfiles](git.md)
-- [Tig Dotfiles](tig.md)
-- [Tmux Dotfiles](tmux.md)
-- [Starship Dotfiles](starship.md)
-- [Superfile Dotfiles](superfile.md)
-- [Zellij Dotfiles](zellij.md)
-- [Zsh Dotfiles](zsh.md)
-- [Commands](commands.md)
-- [Security](security.md)
-- [Troubleshooting](troubleshooting.md)

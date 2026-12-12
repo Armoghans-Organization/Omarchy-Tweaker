@@ -11,7 +11,7 @@ This page is the practical usage guide for the custom Tmux configuration bundled
 Omarchy Tweaker. It explains what the custom setup does, how to use its mode-based
 keybindings, how the helper scripts fit together, and how to inspect or change each part.
 
-For an explanation of the dotfile catalog system itself, see **[Dotfiles](dotfiles.md)**.
+For an explanation of the dotfile catalog system itself, see **[Dotfiles](../features/dotfiles.md)**.
 
 !!! note "Catalog scope"
     The `Tmux` catalog only links the bundled `tmux.conf` and five helper scripts. It does
@@ -28,15 +28,20 @@ The `Tmux` catalog links a Catppuccin Macchiato terminal workspace with:
 - A Catppuccin Macchiato palette applied to tabs, borders, popups, hints, and notifications.
 - A top bar with tabs on the left, a temporary notification pill in the center, and the
   session name on the right.
+
 - A bottom bar with a mode chip and live key hints on the left and an Alt-key strip on the
   right, drawn through the bottom pane border.
+
 - Zellij-style modes for panes, tabs, resizing, moving, sessions, native tmux commands,
   scrollback, and locked pass-through.
+
 - Mouse support, vi copy mode, Wayland clipboard copying through `wl-copy`, 50,000 lines of
   history, and windows/panes numbered from 1.
+
 - Automatic tab names based on the current directory, with manual renames pinned per tab.
 - Five helper scripts for extraction, floating panes, notifications, scrollback editing,
   and fuzzy pane switching.
+
 - TPM-managed `tmux-resurrect` and `tmux-continuum` for manual and automatic session
   persistence.
 
@@ -408,31 +413,19 @@ with `tmux source-file ~/.config/tmux/tmux.conf` and `tmux list-keys`.
 
 - The catalog links configuration and scripts only; it does not install packages or edit
   shell startup files.
+
 - Existing destinations are backed up before replacement, and the wrapper and zsh hooks on
   this page are applied manually by the user.
+
 - `Ctrl g` locked mode is the safest way to hand keys back to an application.
 - Mode keys intentionally override normal tmux and application shortcuts; review the
   [global keys](#global-keys) before using the config with keyboard-heavy tools.
+
 - TPM auto-install needs network access and runs plugin code from third-party repositories.
 - `script/extract` reads pane scrollback and can copy or insert matched text; review results
   before acting on secrets.
+
 - `script/switch` can close panes with `ctrl-x`; `script/scrollback` writes a temporary file
   under `/tmp` and removes it when `nvim` exits.
 
 ---
-
-## Related pages
-
-- [Dotfiles](dotfiles.md)
-- [Bat Dotfiles](bat.md)
-- [Foot Dotfiles](foot.md)
-- [Zellij Dotfiles](zellij.md)
-- [Zsh Dotfiles](zsh.md)
-- [Git Dotfiles](git.md)
-- [Lazygit Dotfiles](lazygit.md)
-- [Tig Dotfiles](tig.md)
-- [Starship Dotfiles](starship.md)
-- [Superfile Dotfiles](superfile.md)
-- [Commands](commands.md)
-- [Security](security.md)
-- [Troubleshooting](troubleshooting.md)

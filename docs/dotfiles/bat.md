@@ -11,7 +11,7 @@ This page is the practical usage guide for the custom Bat configuration bundled 
 Omarchy Tweaker. It explains what the linked config changes, how to use Bat day to day, and
 how to verify or customize it safely.
 
-For an explanation of the dotfile catalog system itself, see **[Dotfiles](dotfiles.md)**.
+For an explanation of the dotfile catalog system itself, see **[Dotfiles](../features/dotfiles.md)**.
 
 !!! note "Catalog scope"
     The `Bat` catalog only links the bundled configuration to `~/.config/bat/config`. It does
@@ -33,6 +33,7 @@ for interactive and piped use:
 - Always-on decorations, with `-p` available when plain output is needed.
 - A `less` pager with one-screen exit, mouse and wheel scrolling, smart-case search, and
   centered search hits.
+
 - Broad syntax mappings for common source, config, lock, dotenv, and markup files.
 
 ```mermaid
@@ -177,6 +178,7 @@ Common overrides:
 - `-H` highlights a real line number.
 - `--paging=auto` is the configured default; use `--paging=never` to force no pager or
   `--paging=always` to page short output.
+
 - `--theme=...` overrides the configured theme for one invocation.
 
 ---
@@ -262,19 +264,3 @@ bat --paging=never --color=never --map-syntax "*.md:Markdown" example.md > /dev/
 | Config file is not a symlink | Rerun `omarchy-tweaker dotfiles`; check the backup created before replacement. |
 
 ---
-
-## Related pages
-
-- [Dotfiles](dotfiles.md)
-- [Foot Dotfiles](foot.md)
-- [Superfile Dotfiles](superfile.md)
-- [Git Dotfiles](git.md)
-- [Lazygit Dotfiles](lazygit.md)
-- [Tig Dotfiles](tig.md)
-- [Tmux Dotfiles](tmux.md)
-- [Starship Dotfiles](starship.md)
-- [Zellij Dotfiles](zellij.md)
-- [Zsh Dotfiles](zsh.md)
-- [Commands](commands.md)
-- [Security](security.md)
-- [Troubleshooting](troubleshooting.md)

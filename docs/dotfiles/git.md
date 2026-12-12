@@ -11,7 +11,7 @@ This page is the practical usage guide for the custom Git configuration bundled 
 Omarchy Tweaker. It explains what the custom setup does, how to use it day to day, and how
 to inspect or change each part.
 
-For an explanation of the dotfile catalog system itself, see **[Dotfiles](dotfiles.md)**.
+For an explanation of the dotfile catalog system itself, see **[Dotfiles](../features/dotfiles.md)**.
 
 ---
 
@@ -616,19 +616,3 @@ understand exactly what is being committed.
 - The hook is a guardrail, not a guarantee; still review staged content with `git diff --cached`.
 
 ---
-
-## Related pages
-
-- [Dotfiles](dotfiles.md)
-- [Bat Dotfiles](bat.md)
-- [Foot Dotfiles](foot.md)
-- [Lazygit Dotfiles](lazygit.md)
-- [Tig Dotfiles](tig.md)
-- [Tmux Dotfiles](tmux.md)
-- [Starship Dotfiles](starship.md)
-- [Superfile Dotfiles](superfile.md)
-- [Zellij Dotfiles](zellij.md)
-- [Zsh Dotfiles](zsh.md)
-- [Commands](commands.md)
-- [Security](security.md)
-- [Troubleshooting](troubleshooting.md)

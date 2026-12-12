@@ -11,7 +11,7 @@ This page is the practical usage guide for the Foot terminal configuration bundl
 Omarchy Tweaker. It explains what the linked config changes, how to use Foot day to day, and
 how to verify or customize it safely.
 
-For an explanation of the dotfile catalog system itself, see **[Dotfiles](dotfiles.md)**.
+For an explanation of the dotfile catalog system itself, see **[Dotfiles](../features/dotfiles.md)**.
 
 !!! note "Catalog scope"
     The `Foot` catalog only links the bundled configuration to `~/.config/foot/foot.ini`. It does
@@ -244,19 +244,3 @@ will replace it with the bundled version after creating a backup.
 | Config file is not a symlink | Rerun `omarchy-tweaker dotfiles`; check the backup created before replacement. |
 
 ---
-
-## Related pages
-
-- [Dotfiles](dotfiles.md)
-- [Bat Dotfiles](bat.md)
-- [Git Dotfiles](git.md)
-- [Lazygit Dotfiles](lazygit.md)
-- [Tig Dotfiles](tig.md)
-- [Tmux Dotfiles](tmux.md)
-- [Starship Dotfiles](starship.md)
-- [Superfile Dotfiles](superfile.md)
-- [Zellij Dotfiles](zellij.md)
-- [Zsh Dotfiles](zsh.md)
-- [Commands](commands.md)
-- [Security](security.md)
-- [Troubleshooting](troubleshooting.md)

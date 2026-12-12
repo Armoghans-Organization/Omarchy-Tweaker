@@ -11,7 +11,7 @@ This page is the practical usage guide for the custom Tig configuration bundled 
 Omarchy Tweaker. It explains what the custom setup does, how to use it day to day, and how
 to inspect or change each part.
 
-For an explanation of the dotfile catalog system itself, see **[Dotfiles](dotfiles.md)**.
+For an explanation of the dotfile catalog system itself, see **[Dotfiles](../features/dotfiles.md)**.
 
 !!! note "Catalog scope"
     The `Tig` catalog only links the bundled configuration to `~/.config/tig/config`. It
@@ -302,19 +302,3 @@ as `generic`, `main`, `diff`, `status`, or `stash`.
 - The `M` binding opens external diff tools; review changes before applying them.
 
 ---
-
-## Related pages
-
-- [Dotfiles](dotfiles.md)
-- [Bat Dotfiles](bat.md)
-- [Foot Dotfiles](foot.md)
-- [Git Dotfiles](git.md)
-- [Lazygit Dotfiles](lazygit.md)
-- [Tmux Dotfiles](tmux.md)
-- [Starship Dotfiles](starship.md)
-- [Superfile Dotfiles](superfile.md)
-- [Zellij Dotfiles](zellij.md)
-- [Zsh Dotfiles](zsh.md)
-- [Commands](commands.md)
-- [Security](security.md)
-- [Troubleshooting](troubleshooting.md)

@@ -11,7 +11,7 @@ This page is the practical usage guide for the custom Superfile configuration bu
 Omarchy Tweaker. It explains what the custom setup does, how to use it day to day, and how
 to inspect or change each part.
 
-For an explanation of the dotfile catalog system itself, see **[Dotfiles](dotfiles.md)**.
+For an explanation of the dotfile catalog system itself, see **[Dotfiles](../features/dotfiles.md)**.
 
 !!! note "Catalog scope"
     The `Superfile` catalog only links the bundled configuration, hotkeys, and theme files.
@@ -314,20 +314,3 @@ the catalog at new sources or maintain a separate Superfile config directory. Ke
 `[open_with]` as the last section when adding file-opening rules.
 
 ---
-
-## Related pages
-
-- [Dotfiles](dotfiles.md)
-- [Bat Dotfiles](bat.md)
-- [Foot Dotfiles](foot.md)
-- [Git Dotfiles](git.md)
-- [Lazygit Dotfiles](lazygit.md)
-- [Tig Dotfiles](tig.md)
-- [Tmux Dotfiles](tmux.md)
-- [Starship Dotfiles](starship.md)
-- [Zellij Dotfiles](zellij.md)
-- [Zsh Dotfiles](zsh.md)
-- [Commands](commands.md)
-- [Getting Started](getting-started.md)
-- [Security](security.md)
-- [Troubleshooting](troubleshooting.md)
